@@ -1,0 +1,11 @@
+2026-12-12T13:39:14.777 [pid 34792] [producer] 150 vacancies from batch.jsonl -> topic vacancies at 127.0.0.1:9092
+2026-12-12T13:39:14.869 [pid 34792] [producer] sent   1/150: id=107279270 sent_at=2026-12-12T13:39:14 offset=0
+2026-12-12T13:39:14.877 [pid 34792] [producer] sent   2/150: id=107273108 sent_at=2026-12-12T13:39:14 offset=1
+2026-12-12T13:39:14.890 [pid 34792] [producer] sent   3/150: id=107273106 sent_at=2026-12-12T13:39:14 offset=2
+2026-12-12T13:39:15.011 [pid 34792] [producer] sent  25/150: id=106388852 sent_at=2026-12-12T13:39:15 offset=24
+2026-12-12T13:39:15.104 [pid 34792] [producer] sent  50/150: id=96413390 sent_at=2026-12-12T13:39:15 offset=49
+2026-12-12T13:39:15.192 [pid 34792] [producer] sent  75/150: id=106796635 sent_at=2026-12-12T13:39:15 offset=74
+2026-12-12T13:39:15.313 [pid 34792] [producer] sent 100/150: id=107216879 sent_at=2026-12-12T13:39:15 offset=99
+2026-12-12T13:39:15.444 [pid 34792] [producer] sent 125/150: id=106913238 sent_at=2026-12-12T13:39:15 offset=124
+2026-12-12T13:39:15.537 [pid 34792] [producer] sent 150/150: id=106013311 sent_at=2026-12-12T13:39:15 offset=149
+2026-12-12T13:39:15.538 [pid 34792] [producer] delivered=150, errors=0, not flushed=0, offsets 0..149, unique ids=150, 0.8 s

@@ -1,0 +1,26 @@
+﻿
+# Этап 1. Батч для отправителя: silver.vacancies из каталога ДЗ 6, сортировка по дате публикации и vacancy_id по убыванию, повторы description убираются (остаётся первая), первые 150
+
+PS> uvpy -m hhstream.batch --size 150
+[batch] source silver.vacancies: snapshot 660631715330273943 (append, 2026-12-08 20:09:59 UTC), records=3816, data files=10
+[batch] silver rows=3816, empty description=0, unique descriptions=2635 (dropped 1181 repeats)
+[batch] taken 150: published 2024-09-12 .. 2024-09-14, ids unique=True, strictly ordered (date desc, id desc)=True
+[batch] description length, chars: min=367, median=1649, max=8193, longer than 1500: 86
+[batch] by publication date:
+published_at
+2024-09-14    59
+2024-09-13    39
+2024-09-12    52
+[batch] first and last rows:
+     vacancy_id published_at                                                                                  name
+0     107279270   2024-09-14                                                                         C++ Developer
+1     107273108   2024-09-14                                          Team Leader команды разработки С++ | ПОЛАТОР
+2     107273106   2024-09-14                                                             Программист С++ | ПОЛАТОР
+3     107154568   2024-09-14                                                               Инженер-программист С++
+4     107139751   2024-09-14                                                                     Программист C/С++
+147   106190508   2024-09-12                         Инженер-программист встраиваемых систем (C++, Linux Embedded)
+148   106187808   2024-09-12                           Инженер-программист С/С++ (Направление медицинских изделий)
+149   106013311   2024-09-12  Разработчик встраиваемого программного обеспечения на С++ (ИТ, офис, м. Савеловская)
+[batch] written data/batch.jsonl (150 lines)
+# 9,6 s
+

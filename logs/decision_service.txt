@@ -1,0 +1,156 @@
+2026-12-12T13:38:59.086 [pid 11496] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.9 s), chunk_chars=1500
+2026-12-12T13:38:59.218 [pid 11496] [decision] assigned vacancies[0], group hw7-decision committed offset: earliest (no committed offset)
+2026-12-12T13:39:28.448 [pid 11496] [decision] offset   0 vacancy 107279270: grade=senior (0.69), format=удалённо (0.97), chunks=1, 13.6 s, committed 1
+2026-12-12T13:40:06.469 [pid 11496] [decision] offset   1 vacancy 107273108: grade=lead (0.50), format=офис (0.48), chunks=3, 38.0 s, committed 2
+2026-12-12T13:40:58.964 [pid 11496] [decision] offset   2 vacancy 107273106: grade=middle (0.42), format=офис (0.41), chunks=4, 52.5 s, committed 3
+2026-12-12T13:41:26.034 [pid 11496] [decision] offset   3 vacancy 107154568: grade=senior (0.67), format=гибрид (0.57), chunks=2, 27.1 s, committed 4
+2026-12-12T13:41:41.104 [pid 11496] [decision] offset   4 vacancy 107139751: grade=junior (0.47), format=офис (0.97), chunks=1, 15.1 s, committed 5
+2026-12-12T13:41:50.382 [pid 11496] [decision] offset   5 vacancy 107135276: grade=middle (0.52), format=не указано (0.38), chunks=1, 9.3 s, committed 6
+2026-12-12T13:42:32.336 [pid 11496] [decision] offset   6 vacancy 107132634: grade=middle (0.43), format=офис (0.34), chunks=3, 42.0 s, committed 7
+2026-12-12T13:42:45.209 [pid 11496] [decision] offset   7 vacancy 107108066: grade=senior (0.66), format=гибрид (0.98), chunks=1, 12.9 s, committed 8
+2026-12-12T13:44:10.825 [pid 11496] [decision] offset   8 vacancy 106942016: grade=middle (0.55), format=гибрид (0.69), chunks=6, 85.6 s, committed 9
+2026-12-12T13:44:26.248 [pid 11496] [decision] offset   9 vacancy 106862409: grade=senior (0.43), format=гибрид (0.88), chunks=1, 15.4 s, committed 10
+2026-12-12T13:44:35.308 [pid 11496] [decision] offset  10 vacancy 106856294: grade=middle (0.51), format=офис (0.95), chunks=1, 9.1 s, committed 11
+2026-12-12T13:44:46.789 [pid 11496] [decision] offset  11 vacancy 106833152: grade=middle (0.71), format=офис (0.69), chunks=1, 11.5 s, committed 12
+2026-12-12T13:45:13.015 [pid 11496] [decision] offset  12 vacancy 106829858: grade=senior (0.43), format=гибрид (0.54), chunks=2, 26.2 s, committed 13
+2026-12-12T13:45:33.755 [pid 11496] [decision] offset  13 vacancy 106662922: grade=junior (0.74), format=удалённо (0.42), chunks=2, 20.7 s, committed 14
+2026-12-12T13:45:42.929 [pid 11496] [decision] offset  14 vacancy 106661930: grade=junior (0.51), format=офис (0.95), chunks=1, 9.2 s, committed 15
+2026-12-12T13:45:54.974 [pid 11496] [decision] offset  15 vacancy 106636074: grade=senior (0.78), format=удалённо (0.40), chunks=1, 12.0 s, committed 16
+2026-12-12T13:46:05.370 [pid 11496] [decision] offset  16 vacancy 106635573: grade=senior (0.65), format=офис (0.26), chunks=1, 10.4 s, committed 17
+2026-12-12T13:46:28.534 [pid 11496] [decision] offset  17 vacancy 106614480: grade=middle (0.65), format=офис (0.53), chunks=2, 23.2 s, committed 18
+2026-12-12T13:46:46.852 [pid 11496] [decision] offset  18 vacancy 106611396: grade=middle (0.55), format=офис (0.31), chunks=2, 18.3 s, committed 19
+2026-12-12T13:47:11.234 [pid 11496] [decision] offset  19 vacancy 106577344: grade=senior (0.89), format=гибрид (0.88), chunks=2, 24.4 s, committed 20
+2026-12-12T13:47:35.423 [pid 11496] [decision] offset  20 vacancy 106570800: grade=middle (0.49), format=офис (0.57), chunks=2, 24.2 s, committed 21
+2026-12-12T13:47:50.495 [pid 11496] [decision] offset  21 vacancy 106560339: grade=senior (0.50), format=удалённо (0.95), chunks=1, 15.1 s, committed 22
+2026-12-12T13:48:15.120 [pid 11496] [decision] offset  22 vacancy 106548825: grade=senior (0.61), format=гибрид (0.94), chunks=2, 24.6 s, committed 23
+2026-12-12T13:48:28.512 [pid 11496] [decision] offset  23 vacancy 106412333: grade=middle (0.42), format=гибрид (0.48), chunks=1, 13.4 s, committed 24
+2026-12-12T13:48:47.917 [pid 11496] [decision] offset  24 vacancy 106388852: grade=middle (0.56), format=гибрид (0.36), chunks=2, 19.4 s, committed 25
+2026-12-12T13:49:11.774 [pid 11496] [decision] offset  25 vacancy 106376496: grade=middle (0.45), format=офис (0.56), chunks=2, 23.9 s, committed 26
+2026-12-12T13:49:34.754 [pid 11496] [decision] offset  26 vacancy 106375554: grade=middle (0.42), format=офис (0.55), chunks=2, 23.0 s, committed 27
+2026-12-12T13:50:03.913 [pid 11496] [decision] offset  27 vacancy 106135624: grade=middle (0.73), format=гибрид (0.88), chunks=2, 29.2 s, committed 28
+2026-12-12T13:50:25.437 [pid 11496] [decision] offset  28 vacancy 106131540: grade=senior (0.55), format=удалённо (0.97), chunks=2, 21.5 s, committed 29
+2026-12-12T13:50:46.525 [pid 11496] [decision] offset  29 vacancy 106129436: grade=senior (0.62), format=офис (0.61), chunks=2, 21.1 s, committed 30
+2026-12-12T13:50:59.635 [pid 11496] [decision] offset  30 vacancy 106087065: grade=senior (0.64), format=офис (0.40), chunks=1, 13.1 s, committed 31
+2026-12-12T13:51:23.423 [pid 11496] [decision] offset  31 vacancy 105951034: grade=middle (0.47), format=удалённо (0.93), chunks=2, 23.8 s, committed 32
+2026-12-12T13:51:46.339 [pid 11496] [decision] offset  32 vacancy 105912166: grade=senior (0.43), format=офис (0.94), chunks=2, 22.9 s, committed 33
+2026-12-12T13:51:56.626 [pid 11496] [decision] offset  33 vacancy 105878977: grade=senior (0.47), format=гибрид (0.47), chunks=1, 10.3 s, committed 34
+2026-12-12T13:52:08.271 [pid 11496] [decision] offset  34 vacancy 105697048: grade=middle (0.49), format=офис (0.69), chunks=1, 11.6 s, committed 35
+2026-12-12T13:52:32.109 [pid 11496] [decision] offset  35 vacancy 105631784: grade=middle (0.77), format=гибрид (0.03), chunks=2, 23.8 s, committed 36
+2026-12-12T13:53:12.625 [pid 11496] [decision] offset  36 vacancy 105359782: grade=senior (0.82), format=гибрид (0.56), chunks=3, 40.5 s, committed 37
+2026-12-12T13:53:53.731 [pid 11496] [decision] offset  37 vacancy 105331651: grade=middle (0.73), format=офис (0.95), chunks=3, 41.1 s, committed 38
+2026-12-12T13:54:05.897 [pid 11496] [decision] offset  38 vacancy 104993080: grade=middle (0.49), format=офис (0.24), chunks=1, 12.2 s, committed 39
+2026-12-12T13:54:19.639 [pid 11496] [decision] offset  39 vacancy 104985185: grade=junior (0.61), format=офис (0.39), chunks=1, 13.7 s, committed 40
+2026-12-12T13:54:42.488 [pid 11496] [decision] offset  40 vacancy 104335924: grade=senior (0.40), format=удалённо (0.82), chunks=2, 22.8 s, committed 41
+2026-12-12T13:54:55.974 [pid 11496] [decision] offset  41 vacancy 103964313: grade=middle (0.47), format=офис (0.68), chunks=1, 13.5 s, committed 42
+2026-12-12T13:55:18.501 [pid 11496] [decision] offset  42 vacancy 103018470: grade=middle (0.65), format=офис (0.41), chunks=2, 22.5 s, committed 43
+2026-12-12T13:55:56.891 [pid 11496] [decision] offset  43 vacancy 101831645: grade=junior (0.65), format=гибрид (0.50), chunks=3, 38.4 s, committed 44
+2026-12-12T13:56:38.892 [pid 11496] [decision] offset  44 vacancy 101831623: grade=middle (0.41), format=гибрид (0.72), chunks=3, 42.0 s, committed 45
+2026-12-12T13:56:58.177 [pid 11496] [decision] offset  45 vacancy 100063653: grade=senior (0.90), format=офис (0.47), chunks=1, 19.3 s, committed 46
+2026-12-12T13:57:24.552 [pid 11496] [decision] offset  46 vacancy 100062723: grade=middle (0.50), format=офис (0.44), chunks=2, 26.4 s, committed 47
+2026-12-12T13:57:55.237 [pid 11496] [decision] offset  47 vacancy 99967622: grade=senior (0.46), format=гибрид (0.56), chunks=2, 30.7 s, committed 48
+2026-12-12T13:58:11.224 [pid 11496] [decision] offset  48 vacancy 96731002: grade=senior (0.43), format=офис (0.74), chunks=1, 16.0 s, committed 49
+2026-12-12T13:58:28.600 [pid 11496] [decision] offset  49 vacancy 96413390: grade=middle (0.58), format=офис (0.63), chunks=1, 17.4 s, committed 50
+2026-12-12T13:58:48.246 [pid 11496] [decision] offset  50 vacancy 96412076: grade=junior (0.48), format=офис (0.70), chunks=1, 19.6 s, committed 51
+2026-12-12T13:59:23.681 [pid 11496] [decision] offset  51 vacancy 94929769: grade=middle (0.52), format=гибрид (0.63), chunks=2, 35.4 s, committed 52
+2026-12-12T13:59:52.676 [pid 11496] [decision] offset  52 vacancy 93804515: grade=senior (0.88), format=офис (0.87), chunks=2, 29.0 s, committed 53
+2026-12-12T14:00:23.635 [pid 11496] [decision] offset  53 vacancy 93804476: grade=senior (0.87), format=офис (0.86), chunks=2, 31.0 s, committed 54
+2026-12-12T14:00:45.957 [pid 11496] [decision] offset  54 vacancy 93563062: grade=junior (0.77), format=офис (0.30), chunks=2, 22.3 s, committed 55
+2026-12-12T14:01:09.570 [pid 11496] [decision] offset  55 vacancy 91861522: grade=middle (0.49), format=офис (0.47), chunks=2, 23.6 s, committed 56
+2026-12-12T14:01:33.309 [pid 11496] [decision] offset  56 vacancy 90248478: grade=middle (0.59), format=не указано (0.38), chunks=2, 23.7 s, committed 57
+2026-12-12T14:01:57.126 [pid 11496] [decision] offset  57 vacancy 85249578: grade=senior (0.84), format=не указано (0.52), chunks=2, 23.8 s, committed 58
+2026-12-12T14:02:28.901 [pid 11496] [decision] offset  58 vacancy 85249515: grade=senior (0.61), format=не указано (0.33), chunks=2, 31.8 s, committed 59
+2026-12-12T14:02:40.361 [pid 11496] [decision] offset  59 vacancy 107271724: grade=middle (0.43), format=не указано (0.17), chunks=1, 11.5 s, committed 60
+2026-12-12T14:02:55.171 [pid 11496] [decision] offset  60 vacancy 107270121: grade=senior (0.43), format=не указано (0.36), chunks=1, 14.8 s, committed 61
+2026-12-12T14:03:27.389 [pid 11496] [decision] offset  61 vacancy 107269614: grade=senior (0.63), format=гибрид (0.32), chunks=2, 32.2 s, committed 62
+2026-12-12T14:03:41.393 [pid 11496] [decision] offset  62 vacancy 107259577: grade=senior (0.49), format=гибрид (0.85), chunks=1, 14.0 s, committed 63
+2026-12-12T14:04:05.643 [pid 11496] [decision] offset  63 vacancy 107253511: grade=senior (0.83), format=гибрид (0.45), chunks=2, 24.2 s, committed 64
+2026-12-12T14:04:27.324 [pid 11496] [decision] offset  64 vacancy 107251792: grade=senior (0.54), format=удалённо (0.88), chunks=2, 21.7 s, committed 65
+2026-12-12T14:04:56.625 [pid 11496] [decision] offset  65 vacancy 107251516: grade=middle (0.46), format=гибрид (0.85), chunks=2, 29.3 s, committed 66
+2026-12-12T14:05:28.267 [pid 11496] [decision] offset  66 vacancy 107251461: grade=middle (0.42), format=гибрид (0.72), chunks=2, 31.6 s, committed 67
+2026-12-12T14:05:41.877 [pid 11496] [decision] offset  67 vacancy 107249258: grade=middle (0.72), format=офис (0.32), chunks=1, 13.6 s, committed 68
+2026-12-12T14:06:02.964 [pid 11496] [decision] offset  68 vacancy 107247928: grade=middle (0.48), format=не указано (0.49), chunks=2, 21.1 s, committed 69
+2026-12-12T14:06:16.690 [pid 11496] [decision] offset  69 vacancy 107231186: grade=middle (0.68), format=гибрид (0.91), chunks=1, 13.7 s, committed 70
+2026-12-12T14:06:40.835 [pid 11496] [decision] offset  70 vacancy 107055646: grade=middle (0.54), format=офис (0.72), chunks=2, 24.1 s, committed 71
+2026-12-12T14:06:55.472 [pid 11496] [decision] offset  71 vacancy 107025752: grade=senior (0.43), format=офис (0.49), chunks=1, 14.6 s, committed 72
+2026-12-12T14:07:10.246 [pid 11496] [decision] offset  72 vacancy 107025503: grade=middle (0.48), format=гибрид (0.88), chunks=1, 14.8 s, committed 73
+2026-12-12T14:07:36.695 [pid 11496] [decision] offset  73 vacancy 106934688: grade=middle (0.48), format=удалённо (0.97), chunks=2, 26.4 s, committed 74
+2026-12-12T14:07:49.696 [pid 11496] [decision] offset  74 vacancy 106796635: grade=middle (0.48), format=офис (0.34), chunks=1, 13.0 s, committed 75
+2026-12-12T14:10:10.665 [pid 22480] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.7 s), chunk_chars=1500
+2026-12-12T14:10:10.944 [pid 22480] [decision] assigned vacancies[0], group hw7-decision committed offset: 75
+2026-12-12T14:10:19.529 [pid 22480] [decision] offset  75 vacancy 106768988: grade=middle (0.50), format=офис (0.95), chunks=1, 8.5 s, committed 76
+2026-12-12T14:10:32.639 [pid 22480] [decision] offset  76 vacancy 106327005: grade=middle (0.80), format=офис (0.51), chunks=1, 13.1 s, committed 77
+2026-12-12T14:10:46.818 [pid 22480] [decision] offset  77 vacancy 106313274: grade=senior (0.79), format=гибрид (0.24), chunks=1, 14.2 s, committed 78
+2026-12-12T14:11:10.536 [pid 22480] [decision] offset  78 vacancy 106302162: grade=middle (0.61), format=удалённо (0.99), chunks=2, 23.7 s, committed 79
+2026-12-12T14:11:18.369 [pid 22480] [decision] offset  79 vacancy 106274420: grade=middle (0.53), format=гибрид (0.26), chunks=1, 7.8 s, committed 80
+2026-12-12T14:11:27.586 [pid 22480] [decision] offset  80 vacancy 106234878: grade=middle (0.58), format=гибрид (0.67), chunks=1, 9.2 s, committed 81
+2026-12-12T14:11:55.383 [pid 22480] [decision] offset  81 vacancy 106077198: grade=middle (0.42), format=офис (0.87), chunks=2, 27.8 s, committed 82
+2026-12-12T14:12:07.923 [pid 22480] [decision] offset  82 vacancy 106036094: grade=middle (0.92), format=не указано (0.18), chunks=1, 12.5 s, committed 83
+2026-12-12T14:12:20.976 [pid 22480] [decision] offset  83 vacancy 105834688: grade=middle (0.49), format=офис (0.54), chunks=1, 13.1 s, committed 84
+2026-12-12T14:12:41.364 [pid 22480] [decision] offset  84 vacancy 103180734: grade=middle (0.87), format=гибрид (0.18), chunks=2, 20.4 s, committed 85
+2026-12-12T14:12:56.301 [pid 22480] [decision] offset  85 vacancy 103160011: grade=senior (0.72), format=офис (0.20), chunks=1, 14.9 s, committed 86
+2026-12-12T14:13:24.089 [pid 22480] [decision] offset  86 vacancy 102735742: grade=middle (0.80), format=офис (0.76), chunks=2, 27.8 s, committed 87
+2026-12-12T14:13:53.484 [pid 22480] [decision] offset  87 vacancy 102735642: grade=junior (0.61), format=офис (0.77), chunks=2, 29.4 s, committed 88
+2026-12-12T14:14:16.890 [pid 22480] [decision] offset  88 vacancy 102609713: grade=middle (0.44), format=офис (0.94), chunks=2, 23.4 s, committed 89
+2026-12-12T14:14:40.219 [pid 22480] [decision] offset  89 vacancy 101116134: grade=senior (0.75), format=офис (0.23), chunks=2, 23.3 s, committed 90
+2026-12-12T14:15:03.346 [pid 22480] [decision] offset  90 vacancy 100280954: grade=senior (0.63), format=гибрид (0.26), chunks=2, 23.1 s, committed 91
+2026-12-12T14:15:36.453 [pid 22480] [decision] offset  91 vacancy 98510580: grade=middle (0.53), format=офис (0.45), chunks=3, 33.1 s, committed 92
+2026-12-12T14:15:57.417 [pid 22480] [decision] offset  92 vacancy 97601439: grade=senior (0.81), format=гибрид (0.85), chunks=2, 21.0 s, committed 93
+2026-12-12T14:16:11.609 [pid 22480] [decision] offset  93 vacancy 97601051: grade=middle (0.43), format=гибрид (0.71), chunks=1, 14.2 s, committed 94
+2026-12-12T14:16:36.489 [pid 22480] [decision] offset  94 vacancy 96502836: grade=middle (0.90), format=гибрид (0.86), chunks=2, 24.9 s, committed 95
+2026-12-12T14:16:49.128 [pid 22480] [decision] offset  95 vacancy 91347698: grade=senior (0.45), format=офис (0.39), chunks=1, 12.6 s, committed 96
+2026-12-12T14:17:09.893 [pid 22480] [decision] offset  96 vacancy 88002912: grade=junior (0.79), format=офис (0.41), chunks=2, 20.8 s, committed 97
+2026-12-12T14:17:37.976 [pid 22480] [decision] offset  97 vacancy 71214201: grade=senior (0.86), format=гибрид (0.76), chunks=2, 28.1 s, committed 98
+2026-12-12T14:17:57.537 [pid 22480] [decision] offset  98 vacancy 107217540: grade=senior (0.56), format=гибрид (0.68), chunks=2, 19.6 s, committed 99
+2026-12-12T14:18:07.888 [pid 22480] [decision] offset  99 vacancy 107216879: grade=middle (0.53), format=не указано (0.19), chunks=1, 10.3 s, committed 100
+2026-12-12T14:18:20.075 [pid 22480] [decision] offset 100 vacancy 107216751: grade=senior (0.72), format=удалённо (0.72), chunks=1, 12.2 s, committed 101
+2026-12-12T14:18:44.562 [pid 22480] [decision] offset 101 vacancy 107215171: grade=middle (0.53), format=офис (0.41), chunks=3, 24.5 s, committed 102
+2026-12-12T14:18:57.816 [pid 22480] [decision] offset 102 vacancy 107212796: grade=senior (0.60), format=не указано (0.21), chunks=1, 13.3 s, committed 103
+2026-12-12T14:19:31.339 [pid 22480] [decision] offset 103 vacancy 107211714: grade=middle (0.53), format=офис (0.55), chunks=3, 33.5 s, committed 104
+2026-12-12T14:19:43.130 [pid 22480] [decision] offset 104 vacancy 107204333: grade=senior (0.48), format=не указано (0.31), chunks=1, 11.8 s, committed 105
+2026-12-12T14:19:54.071 [pid 22480] [decision] offset 105 vacancy 107203130: grade=senior (0.54), format=офис (0.97), chunks=1, 10.9 s, committed 106
+2026-12-12T14:20:13.571 [pid 22480] [decision] offset 106 vacancy 107201922: grade=middle (0.62), format=офис (0.61), chunks=2, 19.5 s, committed 107
+2026-12-12T14:20:24.246 [pid 22480] [decision] offset 107 vacancy 107198281: grade=senior (0.94), format=удалённо (0.94), chunks=1, 10.7 s, committed 108
+2026-12-12T14:20:45.510 [pid 22480] [decision] offset 108 vacancy 107196780: grade=junior (0.49), format=не указано (0.37), chunks=2, 21.3 s, committed 109
+2026-12-12T14:21:07.569 [pid 22480] [decision] offset 109 vacancy 107196772: grade=senior (0.42), format=не указано (0.37), chunks=2, 22.1 s, committed 110
+2026-12-12T14:21:20.159 [pid 22480] [decision] offset 110 vacancy 107195354: grade=middle (0.43), format=офис (0.81), chunks=1, 12.6 s, committed 111
+2026-12-12T14:21:44.089 [pid 22480] [decision] offset 111 vacancy 107193048: grade=middle (0.53), format=офис (0.38), chunks=2, 23.9 s, committed 112
+2026-12-12T14:22:09.005 [pid 22480] [decision] offset 112 vacancy 107183707: grade=middle (0.39), format=офис (0.67), chunks=2, 24.9 s, committed 113
+2026-12-12T14:22:21.878 [pid 22480] [decision] offset 113 vacancy 107178499: grade=senior (0.82), format=не указано (0.26), chunks=1, 12.9 s, committed 114
+2026-12-12T14:22:34.130 [pid 22480] [decision] offset 114 vacancy 107171843: grade=middle (0.48), format=гибрид (0.86), chunks=1, 12.2 s, committed 115
+2026-12-12T14:22:55.972 [pid 22480] [decision] offset 115 vacancy 107017273: grade=middle (0.53), format=гибрид (0.71), chunks=2, 21.8 s, committed 116
+2026-12-12T14:23:23.943 [pid 22480] [decision] offset 116 vacancy 107012520: grade=middle (0.47), format=офис (0.93), chunks=2, 28.0 s, committed 117
+2026-12-12T14:23:52.780 [pid 22480] [decision] offset 117 vacancy 106999653: grade=senior (0.47), format=гибрид (0.77), chunks=2, 28.8 s, committed 118
+2026-12-12T14:24:24.403 [pid 22480] [decision] offset 118 vacancy 106977980: grade=senior (0.40), format=офис (0.78), chunks=2, 31.6 s, committed 119
+2026-12-12T14:24:47.057 [pid 22480] [decision] offset 119 vacancy 106973475: grade=middle (0.57), format=гибрид (0.85), chunks=2, 22.6 s, committed 120
+2026-12-12T14:25:06.035 [pid 22480] [decision] offset 120 vacancy 106971880: grade=middle (0.50), format=офис (0.41), chunks=2, 19.0 s, committed 121
+2026-12-12T14:25:21.135 [pid 22480] [decision] offset 121 vacancy 106967623: grade=senior (0.71), format=офис (0.88), chunks=1, 15.1 s, committed 122
+2026-12-12T14:25:45.127 [pid 22480] [decision] offset 122 vacancy 106924467: grade=middle (0.53), format=гибрид (0.30), chunks=2, 24.0 s, committed 123
+2026-12-12T14:26:06.042 [pid 22480] [decision] offset 123 vacancy 106923598: grade=senior (0.69), format=гибрид (0.45), chunks=2, 20.9 s, committed 124
+2026-12-12T14:26:31.709 [pid 22480] [decision] offset 124 vacancy 106913238: grade=middle (0.51), format=гибрид (0.29), chunks=2, 25.7 s, committed 125
+2026-12-12T14:26:55.837 [pid 22480] [decision] offset 125 vacancy 106908915: grade=middle (0.52), format=офис (0.40), chunks=2, 24.1 s, committed 126
+2026-12-12T14:27:07.439 [pid 22480] [decision] offset 126 vacancy 106908714: grade=middle (0.48), format=удалённо (0.95), chunks=1, 11.6 s, committed 127
+2026-12-12T14:27:22.027 [pid 22480] [decision] offset 127 vacancy 106902155: grade=middle (0.52), format=офис (0.46), chunks=1, 14.6 s, committed 128
+2026-12-12T14:27:37.496 [pid 22480] [decision] offset 128 vacancy 106884459: grade=middle (0.48), format=офис (0.54), chunks=1, 15.5 s, committed 129
+2026-12-12T14:28:18.874 [pid 22480] [decision] offset 129 vacancy 106882778: grade=senior (0.54), format=удалённо (0.85), chunks=3, 41.4 s, committed 130
+2026-12-12T14:28:56.086 [pid 22480] [decision] offset 130 vacancy 106882704: grade=senior (0.49), format=удалённо (0.83), chunks=3, 37.2 s, committed 131
+2026-12-12T14:29:19.754 [pid 22480] [decision] offset 131 vacancy 106705824: grade=middle (0.38), format=удалённо (0.94), chunks=2, 23.7 s, committed 132
+2026-12-12T14:29:31.758 [pid 22480] [decision] offset 132 vacancy 106679740: grade=middle (0.47), format=удалённо (0.18), chunks=1, 12.0 s, committed 133
+2026-12-12T14:29:41.680 [pid 22480] [decision] offset 133 vacancy 106679691: grade=middle (0.49), format=удалённо (0.51), chunks=1, 9.9 s, committed 134
+2026-12-12T14:29:52.802 [pid 22480] [decision] offset 134 vacancy 106469326: grade=senior (0.72), format=гибрид (0.86), chunks=1, 11.1 s, committed 135
+2026-12-12T14:30:06.627 [pid 22480] [decision] offset 135 vacancy 106467839: grade=senior (0.48), format=удалённо (0.92), chunks=1, 13.8 s, committed 136
+2026-12-12T14:30:17.984 [pid 22480] [decision] offset 136 vacancy 106465452: grade=senior (0.73), format=гибрид (0.88), chunks=1, 11.4 s, committed 137
+2026-12-12T14:30:37.977 [pid 22480] [decision] offset 137 vacancy 106462072: grade=middle (0.49), format=офис (0.42), chunks=2, 20.0 s, committed 138
+2026-12-12T14:30:50.652 [pid 22480] [decision] offset 138 vacancy 106447667: grade=middle (0.49), format=удалённо (0.92), chunks=1, 12.7 s, committed 139
+2026-12-12T14:31:05.421 [pid 22480] [decision] offset 139 vacancy 106440486: grade=senior (0.61), format=офис (0.40), chunks=1, 14.8 s, committed 140
+2026-12-12T14:31:26.184 [pid 22480] [decision] offset 140 vacancy 106423587: grade=senior (0.72), format=офис (0.40), chunks=2, 20.8 s, committed 141
+2026-12-12T14:31:38.287 [pid 22480] [decision] offset 141 vacancy 106414670: grade=middle (0.79), format=гибрид (0.89), chunks=1, 12.1 s, committed 142
+2026-12-12T14:31:50.770 [pid 22480] [decision] offset 142 vacancy 106391022: grade=senior (0.89), format=гибрид (0.65), chunks=1, 12.5 s, committed 143
+2026-12-12T14:32:07.512 [pid 22480] [decision] offset 143 vacancy 106233552: grade=senior (0.47), format=офис (0.52), chunks=1, 16.7 s, committed 144
+2026-12-12T14:32:20.726 [pid 22480] [decision] offset 144 vacancy 106218276: grade=senior (0.49), format=офис (0.28), chunks=1, 13.2 s, committed 145
+2026-12-12T14:32:39.012 [pid 22480] [decision] offset 145 vacancy 106213038: grade=senior (0.55), format=гибрид (0.85), chunks=2, 18.3 s, committed 146
+2026-12-12T14:33:00.552 [pid 22480] [decision] offset 146 vacancy 106199707: grade=middle (0.51), format=гибрид (0.55), chunks=2, 21.5 s, committed 147
+2026-12-12T14:33:26.953 [pid 22480] [decision] offset 147 vacancy 106190508: grade=senior (0.57), format=гибрид (0.86), chunks=2, 26.4 s, committed 148
+2026-12-12T14:33:52.463 [pid 22480] [decision] offset 148 vacancy 106187808: grade=middle (0.53), format=офис (0.54), chunks=2, 25.5 s, committed 149
+2026-12-12T14:34:15.917 [pid 22480] [decision] offset 149 vacancy 106013311: grade=middle (0.45), format=офис (0.96), chunks=2, 23.5 s, committed 150
+2026-12-12T14:35:53.109 [pid 22480] [decision] no messages for 120 s, exiting
+2026-12-12T14:35:53.110 [pid 22480] [decision] processed in this run: 75

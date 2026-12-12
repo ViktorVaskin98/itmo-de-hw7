@@ -1,0 +1,94 @@
+﻿
+# Этап 5. Финальная проверка: топики целиком, таблица stream.vacancy_answers в каталоге ДЗ 6 — потери, повторы, колонки; выгрузка results/answers.csv
+
+PS> kafka kafka-consumer-groups.sh --describe --group hw7-decision --group hw7-sink
+System.Management.Automation.RemoteException
+Consumer group 'hw7-decision' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+hw7-decision    vacancies       0          150             150             0               -               -               -
+System.Management.Automation.RemoteException
+Consumer group 'hw7-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+hw7-sink        answers         0          150             150             0               -               -               -
+# 3,5 s
+
+PS> foreach ($t in "vacancies", "answers") { kafka kafka-get-offsets.sh --topic $t }
+vacancies:0:150
+answers:0:150
+# 6,3 s
+
+PS> uvpy -m hhstream.verify
+[verify] batch: 150 vacancies, unique ids 150
+[verify] topic vacancies: 150 messages, unique ids 150, same set as batch=True
+[verify] topic answers: 150 messages, unique ids 150, ids answered more than once: 0 
+
+[verify] iceberg stream.vacancy_answers: rows=150, unique vacancy_id=150
+[verify] duplicates by vacancy_id: 0 
+[verify] sent but not in iceberg: 0 
+[verify] in iceberg but not sent: 0 
+[verify] columns: ['vacancy_id', 'grade', 'work_format', 'model', 'answered_at', 'grade_confidence', 'work_format_confidence', 'chunks']
+[verify] columns equal to answer message fields: True
+[verify] snapshots: 44, first 2026-12-12 12:40:29 UTC, last 2026-12-12 13:35:16 UTC
+[verify] data files: 44
+[verify] models: {'d3:2b': 150}
+
+[verify] grade: {'middle': 78, 'senior': 61, 'junior': 10, 'lead': 1}
+[verify] work_format: {'офис': 68, 'гибрид': 48, 'удалённо': 20, 'не указано': 14}
+[verify] chunks per vacancy: {1: 64, 2: 73, 3: 11, 4: 1, 6: 1}
+
+[verify] grade vs reference (title + hh experience), rows = model:
+grade_ref  junior  lead  middle  senior  All
+grade                                       
+junior          4     0       5       1   10
+lead            0     0       0       1    1
+middle          6     0      43      29   78
+senior          0     1       5      55   61
+All            10     1      53      86  150
+
+[verify] work_format vs reference (keywords + hh schedule), rows = model:
+format_ref   гибрид  не указано  офис  удалённо  All
+work_format                                         
+гибрид           37           1     3         7   48
+не указано        0           9     1         4   14
+офис             10          12    44         2   68
+удалённо          1           0     0        19   20
+All              48          22    48        32  150
+[verify] agreement: grade 102/150, format 109/150
+
+[verify] exported results/answers.csv: 150 rows, columns ['vacancy_id', 'grade', 'work_format', 'model', 'answered_at', 'grade_confidence', 'work_format_confidence', 'chunks']
+   vacancy_id   grade work_format  model          answered_at  grade_confidence  work_format_confidence  chunks
+0   107279270  senior    удалённо  d3:2b  2026-12-12T13:39:28            0.6925                  0.9691       1
+1   107273108    lead        офис  d3:2b  2026-12-12T13:40:06            0.5040                  0.4784       3
+2   107273106  middle        офис  d3:2b  2026-12-12T13:40:58            0.4234                  0.4096       4
+3   107154568  senior      гибрид  d3:2b  2026-12-12T13:41:25            0.6655                  0.5706       2
+4   107139751  junior        офис  d3:2b  2026-12-12T13:41:41            0.4660                  0.9687       1
+
+[verify] RESULT: OK — 150 of 150 vacancies, 0 duplicates
+# 9,4 s
+
+PS> uvpy -m hhstream.inspect_catalog
+[catalog] C:/itmo/vk/task6/warehouse/catalog.db (catalog of hw6)
+  bronze.vacancies           warehouse/bronze/vacancies/metadata/00001-1a32c91c-9a16-45f7-b91c-c8f9b429b0ee.metadata.json
+  gold.segment_predictions   warehouse/gold/segment_predictions/metadata/00002-22a037cf-657a-4b86-b9d2-7cb87b7f276a.metadata.json
+  gold.skill_stacks          warehouse/gold/skill_stacks/metadata/00004-9ce7bdad-4678-490c-98c4-bfbf8f800da1.metadata.json
+  silver.vacancies           warehouse/silver/vacancies/metadata/00002-5138d0bd-b087-405a-b7b0-0364c0c55bcf.metadata.json
+  stream.vacancy_answers     warehouse/stream/vacancy_answers/metadata/00044-502316b5-5605-4cc6-87e6-966d5ad224be.metadata.json
+[catalog] stream.vacancy_answers: snapshot 3715962638928655564 (append, 2026-12-12 13:35:16 UTC), records=150, data files=44
+[catalog] schema:
+table {
+  1: vacancy_id: required long
+  2: grade: required string
+  3: work_format: required string
+  4: model: required string
+  5: answered_at: required string
+  6: grade_confidence: required double
+  7: work_format_confidence: required double
+  8: chunks: required int
+}
+[catalog] identifier fields: ['vacancy_id']
+[catalog] warehouse/stream/vacancy_answers: 44 parquet files (141 KiB)
+[catalog] metadata files: 133
+# 7,9 s
+

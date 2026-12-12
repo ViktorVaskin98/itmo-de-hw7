@@ -1,0 +1,189 @@
+﻿
+# Этап 4. Поток: приёмник и сервис модели запускаются в фоне, отправитель шлёт 150 вакансий; лаг групп снимает kafka-consumer-groups.sh раз в 15 с (logs/lag.tsv); после 75 ответов сервис модели убивается Stop-Process -Force, через 120 с запускается снова
+
+PS> "model $env:HW7_MODEL, chunk_chars $chunk"; & $Ollama ps
+model d3:2b, chunk_chars 1500
+NAME     ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               
+d3:2b    e1b3991aa480    3.7 GB    100% CPU     4096       llamacpp    27 minutes from now
+# 0,2 s
+
+PS> "groups: " + ((kafka kafka-consumer-groups.sh --list) -join ", ")
+groups:
+# 3,1 s
+
+PS> $script:sink = Start-Svc "sink" @("-m", "hhstream.sink", "--recreate", "--expect", "$limit", "--log", "logs\sink.txt", "--pid", "work\sink.pid")
+    $script:sink[0]
+    $script:lag = Start-Svc "lagwatch" @("-m", "hhstream.lagwatch", "--every", "15", "--out", "logs\lag.tsv", "--raw", "logs\lag_raw.txt", "--pid", "work\lagwatch.pid")
+    $script:lag[0]
+    $script:dec = Start-Svc "decision1" @("-m", "hhstream.service", "--chunk-chars", $chunk, "--log", "logs\decision_service.txt", "--events", $events, "--pid", "work\decision.pid")
+    $script:dec[0]
+started sink, pid 27228
+started lagwatch, pid 24684
+started decision1, pid 16668
+# 0,1 s
+
+PS> uvpy -m hhstream.producer --limit $limit --log logs\producer.txt
+2026-12-12T13:39:14.777 [pid 34792] [producer] 150 vacancies from batch.jsonl -> topic vacancies at 127.0.0.1:9092
+2026-12-12T13:39:14.869 [pid 34792] [producer] sent   1/150: id=107279270 sent_at=2026-12-12T13:39:14 offset=0
+2026-12-12T13:39:14.877 [pid 34792] [producer] sent   2/150: id=107273108 sent_at=2026-12-12T13:39:14 offset=1
+2026-12-12T13:39:14.890 [pid 34792] [producer] sent   3/150: id=107273106 sent_at=2026-12-12T13:39:14 offset=2
+2026-12-12T13:39:15.011 [pid 34792] [producer] sent  25/150: id=106388852 sent_at=2026-12-12T13:39:15 offset=24
+2026-12-12T13:39:15.104 [pid 34792] [producer] sent  50/150: id=96413390 sent_at=2026-12-12T13:39:15 offset=49
+2026-12-12T13:39:15.192 [pid 34792] [producer] sent  75/150: id=106796635 sent_at=2026-12-12T13:39:15 offset=74
+2026-12-12T13:39:15.313 [pid 34792] [producer] sent 100/150: id=107216879 sent_at=2026-12-12T13:39:15 offset=99
+2026-12-12T13:39:15.444 [pid 34792] [producer] sent 125/150: id=106913238 sent_at=2026-12-12T13:39:15 offset=124
+2026-12-12T13:39:15.537 [pid 34792] [producer] sent 150/150: id=106013311 sent_at=2026-12-12T13:39:15 offset=149
+2026-12-12T13:39:15.538 [pid 34792] [producer] delivered=150, errors=0, not flushed=0, offsets 0..149, unique ids=150, 0.8 s
+# 2,0 s
+
+PS> $victim = [int](Get-Content work\decision.pid)
+    $n = Count-Answers
+    $t = Get-Date -Format "HH:mm:ss.fff"
+    Stop-Process -Id $victim -Force
+    "$t answers so far: $n; Stop-Process -Force pid $victim (python.exe of the service, its venv launcher is pid $($decProc.Id))"
+    Start-Sleep 2
+    "service process alive: $([bool](Get-Process -Id $victim -ErrorAction SilentlyContinue)), launcher exited: $($decProc.HasExited)"
+    "last lines of the service log:"
+    Get-Content logs\decision_service.txt -Encoding UTF8 -Tail 3
+14:07:50.785 answers so far: 75; Stop-Process -Force pid 11496 (python.exe of the service, its venv launcher is pid 16668)
+service process alive: False, launcher exited: True
+last lines of the service log:
+2026-12-12T14:07:10.246 [pid 11496] [decision] offset  72 vacancy 107025503: grade=middle (0.48), format=гибрид (0.88), chunks=1, 14.8 s, committed 73
+2026-12-12T14:07:36.695 [pid 11496] [decision] offset  73 vacancy 106934688: grade=middle (0.48), format=удалённо (0.97), chunks=2, 26.4 s, committed 74
+2026-12-12T14:07:49.696 [pid 11496] [decision] offset  74 vacancy 106796635: grade=middle (0.48), format=офис (0.34), chunks=1, 13.0 s, committed 75
+# 2,9 s
+
+PS> Describe-Groups
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                       HOST            CLIENT-ID
+hw7-decision    vacancies       0          75              150             75              hw7-decision-b8e61262-09d8-4901-b2e6-7ee0e29c9778 /172.21.0.1     hw7-decision
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                   HOST            CLIENT-ID
+hw7-sink        answers         0          72              75              3               hw7-sink-d2d1097d-1b14-4ad8-927a-15ea6e38eeeb /172.21.0.1     hw7-sink
+# 8,0 s
+
+# Сервис модели остановлен, ждём 120 с. Отправитель и приёмник продолжают работать
+
+PS> Describe-Groups
+System.Management.Automation.RemoteException
+Consumer group 'hw7-decision' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+hw7-decision    vacancies       0          75              150             75              -               -               -
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                   HOST            CLIENT-ID
+hw7-sink        answers         0          75              75              0               hw7-sink-d2d1097d-1b14-4ad8-927a-15ea6e38eeeb /172.21.0.1     hw7-sink
+# 4,2 s
+
+PS> $script:dec2 = Start-Svc "decision2" @("-m", "hhstream.service", "--chunk-chars", $chunk, "--idle-exit", "120", "--log", "logs\decision_service.txt", "--events", $events, "--pid", "work\decision.pid")
+    $script:dec2[0]
+started decision2, pid 13692
+# 0,0 s
+
+PS> Get-Content logs\decision_service.txt -Encoding UTF8 | Select-String "assigned|ready|processed in this run" | ForEach-Object { $_.Line }
+2026-12-12T13:38:59.086 [pid 11496] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.9 s), chunk_chars=1500
+2026-12-12T13:38:59.218 [pid 11496] [decision] assigned vacancies[0], group hw7-decision committed offset: earliest (no committed offset)
+2026-12-12T14:10:10.665 [pid 22480] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.7 s), chunk_chars=1500
+2026-12-12T14:10:10.944 [pid 22480] [decision] assigned vacancies[0], group hw7-decision committed offset: 75
+# 0,1 s
+
+PS> "sink exit code $($sinkProc.ExitCode), decision (2nd run) exit code $($dec2Proc.ExitCode)"; Get-Content logs\sink.txt -Encoding UTF8 -Tail 4
+sink exit code 0, decision (2nd run) exit code 0
+2026-12-12T14:34:00.755 [pid 22664] [sink] offsets 146..148: appended 3, table now 149 vacancies; stream.vacancy_answers: snapshot 3580566869771711012 (append, 2026-12-12 13:34:00 UTC), records=149, data files=43; committed 149
+2026-12-12T14:35:16.381 [pid 22664] [sink] offsets 149..149: appended 1, table now 150 vacancies; stream.vacancy_answers: snapshot 3715962638928655564 (append, 2026-12-12 13:35:16 UTC), records=150, data files=44; committed 150
+2026-12-12T14:35:16.385 [pid 22664] [sink] table has 150 vacancies (expected 150), exiting
+2026-12-12T14:35:16.386 [pid 22664] [sink] skipped as already stored: 0
+# 0,1 s
+
+PS> Describe-Groups
+System.Management.Automation.RemoteException
+Consumer group 'hw7-decision' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+System.Management.Automation.RemoteException
+Consumer group 'hw7-sink' has no active members.
+hw7-decision    vacancies       0          150             150             0               -               -               -
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+hw7-sink        answers         0          150             150             0               -               -               -
+# 3,3 s
+
+PS> Get-Content logs\decision_service.txt -Encoding UTF8 | Select-String "assigned|ready|processed in this run|exiting|offset +7[0-9] |offset +8[0-2] " | ForEach-Object { $_.Line }
+2026-12-12T13:38:59.086 [pid 11496] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.9 s), chunk_chars=1500
+2026-12-12T13:38:59.218 [pid 11496] [decision] assigned vacancies[0], group hw7-decision committed offset: earliest (no committed offset)
+2026-12-12T14:06:40.835 [pid 11496] [decision] offset  70 vacancy 107055646: grade=middle (0.54), format=офис (0.72), chunks=2, 24.1 s, committed 71
+2026-12-12T14:06:55.472 [pid 11496] [decision] offset  71 vacancy 107025752: grade=senior (0.43), format=офис (0.49), chunks=1, 14.6 s, committed 72
+2026-12-12T14:07:10.246 [pid 11496] [decision] offset  72 vacancy 107025503: grade=middle (0.48), format=гибрид (0.88), chunks=1, 14.8 s, committed 73
+2026-12-12T14:07:36.695 [pid 11496] [decision] offset  73 vacancy 106934688: grade=middle (0.48), format=удалённо (0.97), chunks=2, 26.4 s, committed 74
+2026-12-12T14:07:49.696 [pid 11496] [decision] offset  74 vacancy 106796635: grade=middle (0.48), format=офис (0.34), chunks=1, 13.0 s, committed 75
+2026-12-12T14:10:10.665 [pid 22480] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.7 s), chunk_chars=1500
+2026-12-12T14:10:10.944 [pid 22480] [decision] assigned vacancies[0], group hw7-decision committed offset: 75
+2026-12-12T14:10:19.529 [pid 22480] [decision] offset  75 vacancy 106768988: grade=middle (0.50), format=офис (0.95), chunks=1, 8.5 s, committed 76
+2026-12-12T14:10:32.639 [pid 22480] [decision] offset  76 vacancy 106327005: grade=middle (0.80), format=офис (0.51), chunks=1, 13.1 s, committed 77
+2026-12-12T14:10:46.818 [pid 22480] [decision] offset  77 vacancy 106313274: grade=senior (0.79), format=гибрид (0.24), chunks=1, 14.2 s, committed 78
+2026-12-12T14:11:10.536 [pid 22480] [decision] offset  78 vacancy 106302162: grade=middle (0.61), format=удалённо (0.99), chunks=2, 23.7 s, committed 79
+2026-12-12T14:11:18.369 [pid 22480] [decision] offset  79 vacancy 106274420: grade=middle (0.53), format=гибрид (0.26), chunks=1, 7.8 s, committed 80
+2026-12-12T14:11:27.586 [pid 22480] [decision] offset  80 vacancy 106234878: grade=middle (0.58), format=гибрид (0.67), chunks=1, 9.2 s, committed 81
+2026-12-12T14:11:55.383 [pid 22480] [decision] offset  81 vacancy 106077198: grade=middle (0.42), format=офис (0.87), chunks=2, 27.8 s, committed 82
+2026-12-12T14:12:07.923 [pid 22480] [decision] offset  82 vacancy 106036094: grade=middle (0.92), format=не указано (0.18), chunks=1, 12.5 s, committed 83
+2026-12-12T14:35:53.109 [pid 22480] [decision] no messages for 120 s, exiting
+2026-12-12T14:35:53.110 [pid 22480] [decision] processed in this run: 75
+# 0,0 s
+
+PS> uvpy -m hhstream.metrics
+[metrics] decision service runs (pid): [11496, 22480], answers: 150
+[metrics] run 1 (pid 11496): started 13:38:59, committed offset at start none, offsets 0..74 (75 answers), last answer 14:07:49, 28.8 min, 2.60 vacancies/min
+[metrics] run 2 (pid 22480): started 14:10:10, committed offset at start 75, offsets 75..149 (75 answers), last answer 14:34:15, 24.1 min, 3.12 vacancies/min
+[metrics] restart: last offset of previous run 74, first offset of next run 75, gap between answers 150 s (service down + model warm-up)
+[metrics] offsets answered: 150 unique of 150 expected (0..149), answered twice: none, gaps: none
+[metrics] seconds per vacancy: mean 21.1, median 20.8, p90 31.6, max 85.6
+[metrics] average speed while the service was up: 150 / 52.9 min = 2.84 vacancies/min
+[metrics] wall clock from first sent_at to last answer: 55.0 min = 2.73 vacancies/min including the stop
+[metrics] answers per clock minute: [1, 2, 3, 2, 0, 4, 4, 3, 3, 3, 2, 4, 3, 2, 2, 4, 2, 2, 2, 3, 2, 2, 3, 3, 2, 3, 2, 4, 3, 0, 0, 3, 4, 4, 2, 2, 3, 3, 3, 4, 3, 3, 3, 4, 2, 2, 3, 3, 3, 2, 4, 4, 4, 3, 3, 1]
+[metrics] time in topic before the model took the vacancy: min 0 s, median 1778 s, max 3277 s
+
+[metrics] lag samples (kafka-consumer-groups.sh): 228 for hw7-decision, 228 for hw7-sink, every ~15 s
+[metrics] hw7-decision: max lag 149, mean lag 75.9, samples with no active consumer 8
+[metrics] hw7-sink: max lag 6, mean lag 1.6
+[metrics] vacancies in kafka minus rows in iceberg: max 150, mean 77.8
+[metrics] hw7-decision lag, every 9-th sample:
+                 ts  current_offset  log_end_offset   lag  active  iceberg_rows
+2026-12-12 13:39:15             NaN             150   NaN       1             0
+2026-12-12 13:41:30             4.0             150 146.0       1             2
+2026-12-12 13:43:45             8.0             150 142.0       1             8
+2026-12-12 13:46:00            17.0             150 133.0       1            12
+2026-12-12 13:48:15            23.0             150 127.0       1            20
+2026-12-12 13:50:30            29.0             150 121.0       1            27
+2026-12-12 13:52:45            36.0             150 114.0       1            35
+2026-12-12 13:55:00            42.0             150 108.0       1            41
+2026-12-12 13:57:15            46.0             150 104.0       1            45
+2026-12-12 13:59:30            52.0             150  98.0       1            51
+2026-12-12 14:01:45            57.0             150  93.0       1            57
+2026-12-12 14:04:00            64.0             150  86.0       1            61
+2026-12-12 14:06:15            70.0             150  80.0       1            68
+2026-12-12 14:08:30            75.0             150  75.0       0            75
+2026-12-12 14:10:45            78.0             150  72.0       1            75
+2026-12-12 14:13:00            86.0             150  64.0       1            84
+2026-12-12 14:15:15            91.0             150  59.0       1            90
+2026-12-12 14:17:30            97.0             150  53.0       1            97
+2026-12-12 14:19:45           105.0             150  45.0       1           105
+2026-12-12 14:22:00           112.0             150  38.0       1           109
+2026-12-12 14:24:15           118.0             150  32.0       1           116
+2026-12-12 14:26:30           125.0             150  25.0       1           123
+2026-12-12 14:28:45           130.0             150  20.0       1           129
+2026-12-12 14:31:00           139.0             150  11.0       1           137
+2026-12-12 14:33:15           147.0             150   3.0       1           146
+2026-12-12 14:35:30           150.0             150   0.0       1           150
+# 4,7 s
+
+PS> foreach ($n in "sink", "lagwatch", "decision1", "decision2") {
+        $lines = @(Get-Content "$work\$n.err" -Encoding UTF8 -ErrorAction SilentlyContinue)
+        "stderr of ${n}: $($lines.Count) lines"
+        $lines | Select-Object -First 3
+    }
+stderr of sink: 0 lines
+stderr of lagwatch: 0 lines
+stderr of decision1: 0 lines
+stderr of decision2: 0 lines
+# 0,1 s
+

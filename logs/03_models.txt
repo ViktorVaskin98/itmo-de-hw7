@@ -1,0 +1,50 @@
+﻿
+# Выбор модели. Три decision-модели из библиотеки Ollama на CPU, 30 вакансий silver сразу после батча потока (в поток они не попадают). Ориентир для сравнения: грейд по названию и опыту из hh, формат по ключевым словам и графику hh
+
+PS> & $Ollama --version
+ollama version is 0.40.21
+# 0,1 s
+
+PS> & $Ollama list
+NAME                           ID              SIZE      MODIFIED       
+laya:322m-multilingual-bf16    c1242e4a83f0    658 MB    53 minutes ago    
+d3:2b                          e1b3991aa480    3.2 GB    54 minutes ago    
+kev:0.8b-q8_0                  a2f47e09befb    812 MB    57 minutes ago
+# 0,4 s
+
+PS> Get-CimInstance Win32_Processor | ForEach-Object { "$($_.Name), $($_.NumberOfLogicalProcessors) logical cores" }; "RAM {0:N1} GB" -f ((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     , 12 logical cores
+RAM 15,2 GB
+# 3,3 s
+
+PS> uvpy -m hhstream.models --models laya:322m-multilingual-bf16 kev:0.8b-q8_0 d3:2b --size 30
+[models] pilot: 30 vacancies after the stream batch (positions 150..179), published 2024-09-12 .. 2024-09-12
+[models] reference grade (title + hh experience): {'senior': 18, 'middle': 11, 'junior': 1}
+[models] reference format (keywords + hh schedule): {'гибрид': 12, 'не указано': 7, 'офис': 7, 'удалённо': 4}
+
+[models] laya:322m-multilingual-bf16: first call (load) 5.8 s
+  seconds per vacancy: mean=1.40, median=1.30, max=2.65
+  grade:  {'lead': 13, 'junior': 7, 'middle': 5, 'senior': 5}, agrees with reference 7/30
+  format: {'не указано': 9, 'офис': 18, 'удалённо': 1, 'гибрид': 2}, agrees with reference 11/30
+  mean confidence: grade 0.46, format 0.47
+
+[models] kev:0.8b-q8_0: first call (load) 7.0 s
+  seconds per vacancy: mean=5.53, median=5.34, max=8.33
+  grade:  {'middle': 23, 'senior': 6, 'junior': 1}, agrees with reference 16/30
+  format: {'не указано': 17, 'офис': 11, 'удалённо': 1, 'гибрид': 1}, agrees with reference 12/30
+  mean confidence: grade 0.33, format 0.22
+
+[models] d3:2b: first call (load) 5.0 s
+  seconds per vacancy: mean=18.65, median=17.87, max=35.47
+  grade:  {'senior': 14, 'middle': 15, 'junior': 1}, agrees with reference 22/30
+  format: {'гибрид': 12, 'офис': 12, 'удалённо': 3, 'не указано': 3}, agrees with reference 24/30
+  mean confidence: grade 0.59, format 0.55
+
+[models] summary
+  model                            s/vacancy grade ok format ok
+  laya:322m-multilingual-bf16           1.40     7/30     11/30
+  kev:0.8b-q8_0                         5.53    16/30     12/30
+  d3:2b                                18.65    22/30     24/30
+[models] per-vacancy answers: results/model_pilot.csv
+# 794,4 s
+
