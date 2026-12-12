@@ -1,0 +1,41 @@
+\tikzset{
+  bx/.style={draw=black!45,rounded corners=2pt,align=center,font=\sffamily\footnotesize,inner sep=3pt,line width=0.5pt,fill=white},
+  arr/.style={-{Stealth[length=5pt,width=4pt]},line width=0.7pt,draw=black!65},
+  lab/.style={font=\sffamily\fontsize{7}{8}\selectfont,align=center,text=black!75,inner sep=1.5pt},
+  layer/.style={draw=acc,fill=accL!40,rounded corners=3pt,line width=0.7pt,font=\sffamily\scriptsize,text=accD,align=center,inner sep=3pt},
+  tool/.style={draw=parC,fill=parL,rounded corners=2pt,font=\sffamily\scriptsize,text=parC!70!black,inner sep=3pt,align=center},
+  st/.style={draw=dataC!80!black,fill=dataL,rounded corners=2pt,font=\sffamily\scriptsize,text=dataC!60!black,inner sep=3pt,align=center},
+  topic/.style={draw=black!55,fill=inkL,rounded corners=2pt,font=\sffamily\scriptsize,align=center,inner sep=3pt},
+  zone/.style={draw=rule,rounded corners=4pt,line width=0.7pt,inner sep=3mm},
+}
+
+\newcommand{\figStand}{%
+\begin{center}
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[layer,text width=27mm] (silver) at (0,0) {\textbf{silver.vacancies}\\ДЗ 6, 3\,816 вакансий};
+\node[st,text width=25mm] (batch) at (3.6,0) {\mono{data/batch.jsonl}\\\batchSize\ вакансий,\\от новых к старым};
+\node[bx,text width=21mm] (prod) at (7.0,0) {\textbf{1. producer}\\по одной,\\\mono{acks=all}};
+\node[topic,text width=25mm] (tv) at (11.0,0) {топик \textbf{vacancies}\\1 партиция,\\\mono{retention.ms=-1}};
+\node[topic,text width=25mm] (ta) at (11.0,-2.7) {топик \textbf{answers}\\1 партиция};
+\node[bx,text width=26mm] (svc) at (7.0,-2.7) {\textbf{2. decision service}\\группа \mono{hw7-decision}\\части по \chunkChars\ символов};
+\node[tool,text width=26mm] (ollama) at (2.2,-2.7) {\tech{Ollama \ollamaVersion}\\\mono{d3:2b}, CPU\\\mono{POST /v1/systemone}};
+\node[bx,text width=24mm] (sink) at (15.0,-2.7) {\textbf{3. sink}\\группа \mono{hw7-sink}\\пачки по 10 / 60\,с};
+\node[layer,text width=30mm] (ans) at (15.0,0) {\textbf{stream.vacancy\_answers}\\каталог ДЗ 6 (SQLite)};
+\node[st,text width=26mm] (csv) at (15.0,2.0) {\mono{results/answers.csv}};
+\node[tool,text width=31mm] (lag) at (11.0,-5.0) {\mono{lagwatch.py}: \mono{kafka-consumer-}\\\mono{groups.sh} раз в 15\,с $\to$ \mono{lag.tsv}};
+\draw[arr] (silver)--node[lab,below]{PyIceberg}(batch);
+\draw[arr] (batch)--(prod);
+\draw[arr] (prod)--node[lab,below,pos=0.42]{JSON,\\ключ id}(tv);
+\draw[arr] (tv.south west)++(0.35,0) |- node[lab,above,pos=0.75]{poll, commit после ответа}(svc.north east);
+\draw[arr,parC,<->] (svc)--node[lab,above]{грейд,\\формат}(ollama);
+\draw[arr] (svc)--node[lab,above]{ответ}(ta);
+\draw[arr] (ta)--node[lab,above]{poll}(sink);
+\draw[arr] (sink)--node[lab,right,align=left]{append,\\commit после\\записи}(ans);
+\draw[arr,dashed] (ans)--node[lab,right]{\mono{verify.py}}(csv);
+\draw[arr,dashed,parC] (lag)--(lag|-ta.south);
+\begin{scope}[on background layer]
+\node[zone,fill=white,fit={(silver)(csv)(lag)(17.2,-5.6)},label={[lab,anchor=north west]south west:{Windows 11, Ryzen 5 7640HS (12 потоков), 15\,ГБ; Kafka в Docker Desktop (WSL 2), Ollama на хосте}}] {};
+\node[zone,draw=acc!60,dashed,fill=accL!15,fit={(tv)(ta)},inner sep=2.5mm,label={[lab,text=acc,anchor=south]north:{контейнер \mono{hw7-kafka}, Kafka 4.1.1, KRaft}}] {};
+\end{scope}
+\end{tikzpicture}}
+\end{center}}

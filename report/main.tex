@@ -1,0 +1,111 @@
+\input{preamble}
+\graphicspath{{figs/}}
+\input{snippets/values.tex}
+\input{figures}
+
+\begin{document}
+
+% ───────────────────────── ТИТУЛ ─────────────────────────
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[accD] (current page.north west) rectangle ([yshift=-5.7cm]current page.north east);
+  \fill[acc]  ([yshift=-5.7cm]current page.north west) rectangle ([yshift=-5.88cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small\bfseries,inner sep=0pt] at ([xshift=1.9cm,yshift=-1.55cm]current page.north west)
+     {ДОМАШНЕЕ ЗАДАНИЕ 7 \,·\, ИНЖЕНЕРИЯ ДАННЫХ \,·\, ВАРИАНТ 6};
+  \node[anchor=north west,text=white,font=\sffamily\fontsize{22}{25}\selectfont\bfseries,align=left,inner sep=0pt] at ([xshift=1.9cm,yshift=-2.25cm]current page.north west)
+     {Потоковая разметка вакансий:\\Kafka, decision model в Ollama\\и ответы в таблице Iceberg};
+  \node[anchor=north west,text=white!85!accL,font=\sffamily\small,inner sep=0pt] at ([xshift=1.9cm,yshift=-5.0cm]current page.north west)
+     {Васькин Виктор, J3310 \,·\, ИТМО, «Инженерия ИИ» \,·\, \mono{github.com/ViktorVaskin98/itmo-de-hw7}};
+\end{tikzpicture}
+\vspace*{4.9cm}
+
+\noindent
+\statcard{\tableUnique\ из \batchSize}{вакансий в Iceberg после потока, \dupes\ повторов по \mono{vacancy\_id}, \missing\ потерь}{goodC}\hfill
+\statcard{\speedUp\,/мин}{средняя скорость сервиса модели \mono{d3:2b} на CPU, \secMedian\,с на вакансию (медиана)}{acc}\hfill
+\statcard{лаг \lagMax}{максимум по \mono{kafka-consumer-groups.sh}: отправитель выкладывает все \batchSize\ вакансий за пару секунд}{parC}\hfill
+\statcard{offset \committedAtRestart}{с него продолжил сервис модели после \mono{Stop-Process -Force} и паузы \pauseSec\,с}{badC}
+
+\vspace{6pt}
+\begin{callout}[acc]{Что сделано}
+Собрал на ноутбуке потоковый конвейер из трёх сервисов на Python. Kafka 4.1 работает в одном контейнере Docker, в ней два топика с описанными схемами JSON. Отправитель берёт \batchSize\ вакансий из silver ДЗ 6, отобранных по правилам задания, и кладёт их по одной в топик \mono{vacancies}. Сервис модели читает их в группе \mono{hw7-decision} и задаёт два вопроса decision model \mono{d3:2b}, запущенной в Ollama, через её API \mono{/v1/systemone}: какой грейд и какой формат работы. Ответ он кладёт в топик \mono{answers}. Приёмник дописывает ответы в таблицу Iceberg \mono{stream.vacancy\_answers} в том же каталоге SQLite, что и таблицы ДЗ 6. Модель выбрал из трёх по пилоту на 30 вакансиях. Нарезку описаний на части проверил на 20 самых длинных вакансиях и по итогу режу по 1\,500 символов. Во время потока снимал лаг групп и скорость, на \stopAt-й вакансии убил сервис модели, через две минуты запустил снова, и он продолжил с offset \committedAtRestart. В таблице \tableUnique\ вакансий без повторов, ответы выгружены в \mono{results/answers.csv}.
+\end{callout}
+
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+
+\newpage
+% ═════════════════════════════════════════════════════════
+\section{Стенд и схема конвейера}\label{sec:stand}
+
+\figStand
+
+\begin{minipage}[t]{0.49\linewidth}
+\small
+\textbf{Окружение.} Windows 11 Pro, Ryzen 5 7640HS (6 ядер, 12 потоков), 15\,ГБ памяти, встроенная графика Radeon 760M, CUDA нет. Docker Desktop \dockerVersion\ на WSL 2, в нём один контейнер \mono{hw7-kafka} (\mono{apache/kafka:4.1.1}). Ollama \ollamaVersion\ стоит прямо на Windows и считает на процессоре. Сервисы --- Python 3.13 в окружении uv: \mono{confluent-kafka} (клиент на librdkafka), \mono{httpx} для Ollama, \mono{jsonschema}, \mono{pyiceberg}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\small
+\textbf{Это базовый вариант задания.} Kafka в одном контейнере в режиме KRaft: брокер и контроллер в одном процессе, ZooKeeper не нужен. Модель запущена отдельно от сервиса, в своём бэкенде (Ollama), и сервис ходит к ней по HTTP. Таблица ответов создаётся в каталоге ДЗ 6 \mono{C:\textbackslash itmo\textbackslash vk\textbackslash task6\textbackslash warehouse\textbackslash catalog.db} в новом пространстве имён \mono{stream}. Приёмник написан на обычном Python, не на Spark: запись Spark в Iceberg на Windows без \mono{winutils} не работает, я упёрся в это ещё в ДЗ 6.
+\end{minipage}
+
+\term{PowerShell — Docker, Kafka, Ollama и процессор}{snippets/env.txt}
+
+Весь прогон запускается \mono{scripts/run\_all.ps1}, этапы --- скрипты \mono{01\_batch} \dots\ \mono{06\_verify}. Каждый шаг пишет в \mono{logs/} команду, вывод и время. Сервисы потока ведут ещё и свои журналы: \mono{logs/decision\_service.txt}, \mono{logs/sink.txt}, \mono{logs/producer.txt}, события сервиса модели по одной строке JSON на вакансию в \mono{logs/decision\_events.jsonl} и замеры лага в \mono{logs/lag.tsv}. Все числа в отчёте взяты из этих файлов. Фрагменты логов в рамках собирает \mono{tools/build\_assets.py}, время в журналах сервисов там укорочено до \mono{чч:мм:сс [pid]}.
+
+% ═════════════════════════════════════════════════════════
+\section{Этап 1. Батч из silver}\label{sec:batch}
+
+Код --- \mono{src/hhstream/batch.py}. Таблицу \mono{silver.vacancies} читаю через PyIceberg из каталога ДЗ 6, нужны только шесть колонок. Дальше всё по правилам задания:
+\begin{enumerate}
+\item сортирую по \mono{published\_at} по убыванию, при равной дате --- по \mono{vacancy\_id} по убыванию;
+\item из вакансий с одинаковым \mono{description} оставляю первую в этом порядке, то есть самую новую (\mono{drop\_duplicates(keep="first")} после сортировки);
+\item беру первые \batchSize.
+\end{enumerate}
+
+\term{PowerShell — этап 1}{snippets/batch.txt}
+
+Повторов описаний оказалось много: из \silverRows\ вакансий варианта уникальных текстов \uniqueDesc, то есть \droppedRepeats\ строк повторяют чужое описание. Это те же перепубликации одного работодателя, которые мешали ещё в ДЗ 3. Все \batchSize\ вакансий опубликованы с \batchFrom\ по \batchTo. Скрипт сам проверяет, что порядок строгий (дата и id по убыванию) и id не повторяются. Длина описаний --- от \lenMin\ до \lenMax\ символов, медиана \lenMedian; длиннее 1\,500 символов \lenOver\ описаний. Для отправителя батч лежит в \mono{data/batch.jsonl}. Кроме полей сообщения там ещё \mono{schedule} и \mono{experience} из hh: они нужны для грубой проверки ответов модели (\S\,\ref{sec:model}), в Kafka они не уходят.
+
+% ═════════════════════════════════════════════════════════
+\section{Этап 2. Kafka, топики и схемы сообщений}\label{sec:kafka}
+
+Kafka поднимается из \mono{compose.yaml}. Два слушателя: \mono{127.0.0.1:9092} наружу для сервисов на Windows и \mono{kafka:19092} внутри контейнера для утилит \mono{kafka-*.sh}, которые я запускаю через \mono{docker exec}. Автосоздание топиков выключено, топики создаёт \mono{02\_kafka.ps1}, предварительно удалив оставшиеся от прошлого прогона топики и группы.
+
+\term{PowerShell — этап 2, топики}{snippets/topics.txt}
+
+У обоих топиков одна партиция. Порядок сообщений тогда совпадает с порядком отправки, в каждой группе один потребитель, и лаг группы --- одно число, которое легко сравнивать со счётчиком обработанных. На одном ноутбуке с одной моделью больше партиций ничего не ускорят: модель всё равно отвечает на один запрос за раз. \mono{retention.ms=-1} и \mono{retention.bytes=-1} --- сообщения не удаляются ни по времени, ни по размеру, как и требует задание. Прочитанное сообщение в Kafka и так никуда не девается, группа только сдвигает свой offset.
+
+\subsection{Схемы}
+Схемы --- JSON Schema (draft 2020-12) в \mono{schemas/}. Сообщение собирается из dataclass в \mono{messages.py} и проверяется по схеме и при отправке, и при чтении. Неправильное сообщение не уйдёт в топик, а если всё-таки придёт, сервис упадёт на нём, а не запишет мусор дальше. Ключ сообщения в обоих топиках --- \mono{vacancy\_id} строкой.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.3cm}>{\raggedright}p{2.3cm}X@{}}
+\toprule
+\textbf{Поле} & \textbf{Тип} & \textbf{Смысл и ограничения}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{топик \mono{vacancies}} (\mono{schemas/vacancy.schema.json})}\\
+\mono{vacancy\_id} & integer & номер вакансии hh, $\ge 1$\\
+\mono{name}, \mono{description} & string & название (непустое) и текст описания\\
+\mono{sent\_at} & string & время отправки в топик, ISO 8601 \mono{2026-12-12T13:38:58}\\
+\mono{published\_at} & string, date & \textit{своё поле}: дата публикации, по ней видно, что порядок отправки --- от новых к старым\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{топик \mono{answers}} (\mono{schemas/answer.schema.json})}\\
+\mono{vacancy\_id} & integer & номер вакансии\\
+\mono{grade} & enum & \mono{junior}, \mono{middle}, \mono{senior}, \mono{lead}\\
+\mono{work\_format} & enum & \mono{офис}, \mono{гибрид}, \mono{удалённо}, \mono{не указано}\\
+\mono{model} & string & название модели, \mono{d3:2b}\\
+\mono{answered\_at} & string & время ответа, ISO 8601\\
+\mono{grade\_confidence} & number $[0;1]$ & \textit{своё поле}: уверенность модели в грейде (после усреднения по частям)\\
+\mono{work\_format\_confidence} & number $[0;1]$ & \textit{своё поле}: уверенность в формате у выбранной части\\
+\mono{chunks} & integer $\ge 1$ & \textit{своё поле}: на сколько частей разрезано описание\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Три своих поля в ответе пригодятся в следующем ДЗ: по уверенности можно отделить сомнительные ответы, а по числу частей --- проверить, не связаны ли ошибки с нарезкой. Значения \mono{grade} и \mono{work\_format} --- ровно те строки, что в задании; это перечисление в схеме, другие значения не пройдут. Проверка схемы на примерах:
+
+\term{PowerShell — этап 2, сообщения и отказ схемы}{snippets/schemacheck.txt}
+
+\input{body_model}
+\input{body_stream}
+\input{body_end}
+
+\end{document}
