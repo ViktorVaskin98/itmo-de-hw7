@@ -1,0 +1,8 @@
+¤cPrompt¦PS> ¢¤cCmd¦"sink exit code $($sinkProc.ExitCode), decision (2nd run) exit code $($dec2Proc.ExitCode)"; Get-Content logs\sink.txt -Encoding UTF8 -Tail 4¢
+¤cText¦sink exit code 0, decision (2nd run) exit code 0¢
+¤cText¦14:34:00 [22664] [sink] offsets 146..148: appended 3, table now 149 vacancies; stream.vacancy_answers: snapshot 3580566869771711012 (append,¢
+¤cText¦  2026-12-12 13:34:00 UTC), records=149, data files=43; committed 149¢
+¤cText¦14:35:16 [22664] [sink] offsets 149..149: appended 1, table now 150 vacancies; stream.vacancy_answers: snapshot 3715962638928655564 (append,¢
+¤cText¦  2026-12-12 13:35:16 UTC), records=150, data files=44; committed 150¢
+¤cText¦14:35:16 [22664] [sink] table has 150 vacancies (expected 150), exiting¢
+¤cText¦14:35:16 [22664] [sink] skipped as already stored: 0¢

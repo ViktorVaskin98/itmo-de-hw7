@@ -1,0 +1,16 @@
+def flush(self, consumer: Consumer) -> int:
+    if not self.buffer:
+        return 0
+    rows = []
+    for msg, a in self.buffer:
+        if a.vacancy_id in self.known:
+            self.skipped += 1
+            self.log(f"[sink] offset {msg.offset()} vacancy {a.vacancy_id} already in table, skipped")
+            continue
+        self.known.add(a.vacancy_id)
+        rows.append(asdict(a))
+    if rows:
+        self.table.append(arrow_rows(rows))
+    last = self.buffer[-1][0]
+    consumer.commit(message=last, asynchronous=False)
+    last_offset = last.offset() or 0

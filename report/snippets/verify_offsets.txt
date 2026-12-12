@@ -1,0 +1,12 @@
+¤cPrompt¦PS> ¢¤cCmd¦kafka kafka-consumer-groups.sh --describe --group hw7-decision --group hw7-sink¢
+¤cParity¦Consumer group 'hw7-decision' has no active members.¢
+
+¤cVerb¦GROUP         TOPIC      PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID  HOST  CLIENT-ID¢
+¤cText¦hw7-decision  vacancies  0          150             150             0    -            -     -¢
+¤cParity¦Consumer group 'hw7-sink' has no active members.¢
+
+¤cVerb¦GROUP     TOPIC    PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID  HOST  CLIENT-ID¢
+¤cText¦hw7-sink  answers  0          150             150             0    -            -     -¢
+¤cPrompt¦PS> ¢¤cCmd¦foreach ($t in "vacancies", "answers") ¤textbraceleft¦¢ kafka kafka-get-offsets.sh --topic $t ¤textbraceright¦¢¢
+¤cText¦vacancies:0:150¢
+¤cText¦answers:0:150¢

@@ -1,0 +1,10 @@
+¤cPrompt¦PS> ¢¤cCmd¦uvpy -m hhstream.schemacheck¢
+¤cText¦[schema] vacancy message ok: 2615 bytes, sent_at=2026-12-12T13:38:49¢
+¤cText¦[schema] answer message ok: ¤textbraceleft¦¢"vacancy_id": 107279270, "grade": "middle", "work_format": "гибрид", "model": "d3:2b", "answered_at":¢
+¤cText¦  "2026-12-12T13:38:49", "grade_confidence": 0.81, "work_format_confidence": 0.93, "chunks": 2¤textbraceright¦¢¢
+¤cGood¦[schema] rejected as expected -> vacancy message does not match schema: vacancy_id: '107279270' is not of type 'integer'¢
+¤cGood¦[schema] rejected as expected -> vacancy message does not match schema: sent_at: '14.09.2024 19:05' does not match¢
+¤cText¦  '^\\d¤textbraceleft¦¢4¤textbraceright¦¢-\\d¤textbraceleft¦¢2¤textbraceright¦¢-\\d¤textbraceleft¦¢2¤textbraceright¦¢T\\d¤textbraceleft¦¢2¤textbraceright¦¢:\\d¤textbraceleft¦¢2¤textbraceright¦¢:\\d¤textbraceleft¦¢2¤textbraceright¦¢(\\.\\d+)?$'¢
+¤cGood¦[schema] rejected as expected -> answer message does not match schema: grade: 'unknown' is not one of ['junior', 'middle', 'senior', 'lead']¢
+¤cGood¦[schema] rejected as expected -> answer message does not match schema: work_format: 'удаленно' is not one of ['офис', 'гибрид', 'удалённо', 'не¢
+¤cText¦  указано']¢

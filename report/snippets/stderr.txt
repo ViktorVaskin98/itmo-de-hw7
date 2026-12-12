@@ -1,0 +1,9 @@
+¤cPrompt¦PS> ¢¤cCmd¦foreach ($n in "sink", "lagwatch", "decision1", "decision2") ¤textbraceleft¦¢¢
+¤cPrompt¦    ¢¤cCmd¦    $lines = @(Get-Content "$work\$n.err" -Encoding UTF8 -ErrorAction SilentlyContinue)¢
+¤cPrompt¦    ¢¤cCmd¦    "stderr of $¤textbraceleft¦¢n¤textbraceright¦¢: $($lines.Count) lines"¢
+¤cPrompt¦    ¢¤cCmd¦    $lines | Select-Object -First 3¢
+¤cPrompt¦    ¢¤cCmd¦¤textbraceright¦¢¢
+¤cText¦stderr of sink: 0 lines¢
+¤cText¦stderr of lagwatch: 0 lines¢
+¤cText¦stderr of decision1: 0 lines¢
+¤cText¦stderr of decision2: 0 lines¢

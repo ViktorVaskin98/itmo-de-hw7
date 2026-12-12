@@ -1,0 +1,27 @@
+¤cPrompt¦PS> ¢¤cCmd¦$groups = kafka kafka-consumer-groups.sh --list¢
+¤cPrompt¦    ¢¤cCmd¦foreach ($g in "hw7-decision", "hw7-sink", "hw7-verify") ¤textbraceleft¦¢ if ($groups -contains $g) ¤textbraceleft¦¢ kafka kafka-consumer-groups.sh --delete --group $g ¤textbraceright¦¢ ¤textbraceright¦¢¢
+¤cPrompt¦    ¢¤cCmd¦$topics = kafka kafka-topics.sh --list¢
+¤cPrompt¦    ¢¤cCmd¦foreach ($t in "vacancies", "answers") ¤textbraceleft¦¢ if ($topics -contains $t) ¤textbraceleft¦¢ kafka kafka-topics.sh --delete --topic $t ¤textbraceright¦¢ ¤textbraceright¦¢¢
+¤cPrompt¦    ¢¤cCmd¦Start-Sleep 3¢
+¤cPrompt¦    ¢¤cCmd¦"topics now: " + ((kafka kafka-topics.sh --list) -join ", ")¢
+¤cText¦Deletion of requested consumer groups ('hw7-decision') was successful.¢
+¤cText¦Deletion of requested consumer groups ('hw7-sink') was successful.¢
+¤cText¦topics now: __consumer_offsets¢
+¤cPrompt¦PS> ¢¤cCmd¦foreach ($t in "vacancies", "answers") ¤textbraceleft¦¢¢
+¤cPrompt¦    ¢¤cCmd¦    kafka kafka-topics.sh --create --topic $t --partitions 1 --replication-factor 1 --config retention.ms=-1 --config retention.bytes=-1 --config¢
+¤cPrompt¦    ¢¤cCmd¦    cleanup.policy=delete¢
+¤cPrompt¦    ¢¤cCmd¦¤textbraceright¦¢¢
+¤cGood¦Created topic vacancies.¢
+¤cGood¦Created topic answers.¢
+¤cPrompt¦PS> ¢¤cCmd¦foreach ($t in "vacancies", "answers") ¤textbraceleft¦¢ kafka kafka-topics.sh --describe --topic $t ¤textbraceright¦¢¢
+¤cText¦Topic: vacancies        TopicId: KpMZYwc5QrOO-ONAoecHFg PartitionCount: 1       ReplicationFactor: 1    Configs:¢
+¤cText¦  min.insync.replicas=1,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1¢
+¤cText¦	Topic: vacancies	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr:¢
+¤cText¦Topic: answers  TopicId: ymazMRtlSEWkP1t8q4ohig PartitionCount: 1       ReplicationFactor: 1    Configs:¢
+¤cText¦  min.insync.replicas=1,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1¢
+¤cText¦	Topic: answers	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr:¢
+¤cPrompt¦PS> ¢¤cCmd¦kafka kafka-configs.sh --describe --entity-type topics --entity-name vacancies¢
+¤cText¦Dynamic configs for topic vacancies are:¢
+¤cText¦  cleanup.policy=delete sensitive=false synonyms=¤textbraceleft¦¢DYNAMIC_TOPIC_CONFIG:cleanup.policy=delete, DEFAULT_CONFIG:log.cleanup.policy=delete¤textbraceright¦¢¢
+¤cText¦  retention.bytes=-1 sensitive=false synonyms=¤textbraceleft¦¢DYNAMIC_TOPIC_CONFIG:retention.bytes=-1, DEFAULT_CONFIG:log.retention.bytes=-1¤textbraceright¦¢¢
+¤cText¦  retention.ms=-1 sensitive=false synonyms=¤textbraceleft¦¢DYNAMIC_TOPIC_CONFIG:retention.ms=-1¤textbraceright¦¢¢

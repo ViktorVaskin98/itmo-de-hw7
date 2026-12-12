@@ -1,0 +1,29 @@
+¤cPrompt¦PS> ¢¤cCmd¦uvpy -m hhstream.models --models laya:322m-multilingual-bf16 kev:0.8b-q8_0 d3:2b --size 30¢
+¤cText¦[models] pilot: 30 vacancies after the stream batch (positions 150..179), published 2024-09-12 .. 2024-09-12¢
+¤cText¦[models] reference grade (title + hh experience): ¤textbraceleft¦¢'senior': 18, 'middle': 11, 'junior': 1¤textbraceright¦¢¢
+¤cText¦[models] reference format (keywords + hh schedule): ¤textbraceleft¦¢'гибрид': 12, 'не указано': 7, 'офис': 7, 'удалённо': 4¤textbraceright¦¢¢
+
+¤cText¦[models] laya:322m-multilingual-bf16: first call (load) 5.8 s¢
+¤cText¦  seconds per vacancy: mean=1.40, median=1.30, max=2.65¢
+¤cText¦  grade:  ¤textbraceleft¦¢'lead': 13, 'junior': 7, 'middle': 5, 'senior': 5¤textbraceright¦¢, agrees with reference 7/30¢
+¤cText¦  format: ¤textbraceleft¦¢'не указано': 9, 'офис': 18, 'удалённо': 1, 'гибрид': 2¤textbraceright¦¢, agrees with reference 11/30¢
+¤cText¦  mean confidence: grade 0.46, format 0.47¢
+
+¤cText¦[models] kev:0.8b-q8_0: first call (load) 7.0 s¢
+¤cText¦  seconds per vacancy: mean=5.53, median=5.34, max=8.33¢
+¤cText¦  grade:  ¤textbraceleft¦¢'middle': 23, 'senior': 6, 'junior': 1¤textbraceright¦¢, agrees with reference 16/30¢
+¤cText¦  format: ¤textbraceleft¦¢'не указано': 17, 'офис': 11, 'удалённо': 1, 'гибрид': 1¤textbraceright¦¢, agrees with reference 12/30¢
+¤cText¦  mean confidence: grade 0.33, format 0.22¢
+
+¤cText¦[models] d3:2b: first call (load) 5.0 s¢
+¤cText¦  seconds per vacancy: mean=18.65, median=17.87, max=35.47¢
+¤cText¦  grade:  ¤textbraceleft¦¢'senior': 14, 'middle': 15, 'junior': 1¤textbraceright¦¢, agrees with reference 22/30¢
+¤cText¦  format: ¤textbraceleft¦¢'гибрид': 12, 'офис': 12, 'удалённо': 3, 'не указано': 3¤textbraceright¦¢, agrees with reference 24/30¢
+¤cText¦  mean confidence: grade 0.59, format 0.55¢
+
+¤cText¦[models] summary¢
+¤cVerb¦  model                            s/vacancy grade ok format ok¢
+¤cText¦  laya:322m-multilingual-bf16           1.40     7/30     11/30¢
+¤cText¦  kev:0.8b-q8_0                         5.53    16/30     12/30¢
+¤cText¦  d3:2b                                18.65    22/30     24/30¢
+¤cText¦[models] per-vacancy answers: results/model_pilot.csv¢

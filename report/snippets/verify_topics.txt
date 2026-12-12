@@ -1,0 +1,5 @@
+¤cPrompt¦PS> ¢¤cCmd¦uvpy -m hhstream.verify¢
+¤cText¦[verify] batch: 150 vacancies, unique ids 150¢
+¤cGood¦[verify] topic vacancies: 150 messages, unique ids 150, same set as batch=True¢
+¤cText¦[verify] topic answers: 150 messages, unique ids 150, ids answered more than once: 0¢
+

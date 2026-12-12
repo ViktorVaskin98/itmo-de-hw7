@@ -1,0 +1,21 @@
+¤cPrompt¦PS> ¢¤cCmd¦$victim = [int](Get-Content work\decision.pid)¢
+¤cPrompt¦    ¢¤cCmd¦$n = Count-Answers¢
+¤cPrompt¦    ¢¤cCmd¦$t = Get-Date -Format "HH:mm:ss.fff"¢
+¤cPrompt¦    ¢¤cCmd¦Stop-Process -Id $victim -Force¢
+¤cPrompt¦    ¢¤cCmd¦"$t answers so far: $n; Stop-Process -Force pid $victim (python.exe of the service, its venv launcher is pid $($decProc.Id))"¢
+¤cPrompt¦    ¢¤cCmd¦Start-Sleep 2¢
+¤cPrompt¦    ¢¤cCmd¦"service process alive: $([bool](Get-Process -Id $victim -ErrorAction SilentlyContinue)), launcher exited: $($decProc.HasExited)"¢
+¤cPrompt¦    ¢¤cCmd¦"last lines of the service log:"¢
+¤cPrompt¦    ¢¤cCmd¦Get-Content logs\decision_service.txt -Encoding UTF8 -Tail 3¢
+¤cParity¦14:07:50.785 answers so far: 75; Stop-Process -Force pid 11496 (python.exe of the service, its venv launcher is pid 16668)¢
+¤cGood¦service process alive: False, launcher exited: True¢
+¤cText¦last lines of the service log:¢
+¤cText¦14:07:10 [11496] [decision] offset  72 vacancy 107025503: grade=middle (0.48), format=гибрид (0.88), chunks=1, 14.8 s, committed 73¢
+¤cText¦14:07:36 [11496] [decision] offset  73 vacancy 106934688: grade=middle (0.48), format=удалённо (0.97), chunks=2, 26.4 s, committed 74¢
+¤cText¦14:07:49 [11496] [decision] offset  74 vacancy 106796635: grade=middle (0.48), format=офис (0.34), chunks=1, 13.0 s, committed 75¢
+¤cPrompt¦PS> ¢¤cCmd¦Describe-Groups¢
+¤cVerb¦GROUP         TOPIC      PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID         HOST         CLIENT-ID¢
+¤cText¦hw7-decision  vacancies  0          75              150             75   hw7-decision-b8e6…  /172.21.0.1  hw7-decision¢
+
+¤cVerb¦GROUP     TOPIC    PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID     HOST         CLIENT-ID¢
+¤cText¦hw7-sink  answers  0          72              75              3    hw7-sink-d2d1…  /172.21.0.1  hw7-sink¢

@@ -1,0 +1,14 @@
+¤cText¦[verify] iceberg stream.vacancy_answers: rows=150, unique vacancy_id=150¢
+¤cGood¦[verify] duplicates by vacancy_id: 0¢
+¤cGood¦[verify] sent but not in iceberg: 0¢
+¤cGood¦[verify] in iceberg but not sent: 0¢
+¤cText¦[verify] columns: ['vacancy_id', 'grade', 'work_format', 'model', 'answered_at', 'grade_confidence', 'work_format_confidence', 'chunks']¢
+¤cGood¦[verify] columns equal to answer message fields: True¢
+¤cText¦[verify] snapshots: 44, first 2026-12-12 12:40:29 UTC, last 2026-12-12 13:35:16 UTC¢
+¤cText¦[verify] data files: 44¢
+¤cText¦[verify] models: ¤textbraceleft¦¢'d3:2b': 150¤textbraceright¦¢¢
+
+¤cText¦[verify] grade: ¤textbraceleft¦¢'middle': 78, 'senior': 61, 'junior': 10, 'lead': 1¤textbraceright¦¢¢
+¤cText¦[verify] work_format: ¤textbraceleft¦¢'офис': 68, 'гибрид': 48, 'удалённо': 20, 'не указано': 14¤textbraceright¦¢¢
+¤cText¦[verify] chunks per vacancy: ¤textbraceleft¦¢1: 64, 2: 73, 3: 11, 4: 1, 6: 1¤textbraceright¦¢¢
+

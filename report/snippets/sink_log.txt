@@ -1,0 +1,15 @@
+¤cText¦13:39:03 [22664] [sink] stream.vacancy_answers: no snapshots; vacancies already stored: 0¢
+¤cGood¦13:39:03 [22664] [sink] assigned answers[0], group hw7-sink committed offset: none, reading from the beginning¢
+¤cText¦13:40:29 [22664] [sink] offsets 0..1: appended 2, table now 2 vacancies; stream.vacancy_answers: snapshot 6917837272632270818 (append, 2026-12-12¢
+¤cText¦  12:40:29 UTC), records=2, data files=1; committed 2¢
+¤cText¦13:41:59 [22664] [sink] offsets 2..5: appended 4, table now 6 vacancies; stream.vacancy_answers: snapshot 3544445278136089141 (append, 2026-12-12¢
+¤cText¦  12:41:59 UTC), records=6, data files=2; committed 6¢
+¤cText¦13:43:33 [22664] [sink] offsets 6..7: appended 2, table now 8 vacancies; stream.vacancy_answers: snapshot 1306338047366661138 (append, 2026-12-12¢
+¤cText¦  12:43:32 UTC), records=8, data files=3; committed 8¢
+¤cText¦...¢
+¤cText¦14:34:00 [22664] [sink] offsets 146..148: appended 3, table now 149 vacancies; stream.vacancy_answers: snapshot 3580566869771711012 (append,¢
+¤cText¦  2026-12-12 13:34:00 UTC), records=149, data files=43; committed 149¢
+¤cText¦14:35:16 [22664] [sink] offsets 149..149: appended 1, table now 150 vacancies; stream.vacancy_answers: snapshot 3715962638928655564 (append,¢
+¤cText¦  2026-12-12 13:35:16 UTC), records=150, data files=44; committed 150¢
+¤cText¦14:35:16 [22664] [sink] table has 150 vacancies (expected 150), exiting¢
+¤cText¦14:35:16 [22664] [sink] skipped as already stored: 0¢

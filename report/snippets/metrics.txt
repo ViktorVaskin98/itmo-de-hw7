@@ -1,0 +1,15 @@
+¤cPrompt¦PS> ¢¤cCmd¦uvpy -m hhstream.metrics¢
+¤cText¦[metrics] decision service runs (pid): [11496, 22480], answers: 150¢
+¤cText¦[metrics] run 1 (pid 11496): started 13:38:59, committed offset at start none, offsets 0..74 (75 answers), last answer 14:07:49, 28.8 min, 2.60¢
+¤cText¦  vacancies/min¢
+¤cText¦[metrics] run 2 (pid 22480): started 14:10:10, committed offset at start 75, offsets 75..149 (75 answers), last answer 14:34:15, 24.1 min, 3.12¢
+¤cText¦  vacancies/min¢
+¤cParity¦[metrics] restart: last offset of previous run 74, first offset of next run 75, gap between answers 150 s (service down + model warm-up)¢
+¤cGood¦[metrics] offsets answered: 150 unique of 150 expected (0..149), answered twice: none, gaps: none¢
+¤cText¦[metrics] seconds per vacancy: mean 21.1, median 20.8, p90 31.6, max 85.6¢
+¤cText¦[metrics] average speed while the service was up: 150 / 52.9 min = 2.84 vacancies/min¢
+¤cText¦[metrics] wall clock from first sent_at to last answer: 55.0 min = 2.73 vacancies/min including the stop¢
+¤cText¦[metrics] answers per clock minute: [1, 2, 3, 2, 0, 4, 4, 3, 3, 3, 2, 4, 3, 2, 2, 4, 2, 2, 2, 3, 2, 2, 3, 3, 2, 3, 2, 4, 3, 0, 0, 3, 4, 4, 2, 2, 3, 3,¢
+¤cText¦  3, 4, 3, 3, 3, 4, 2, 2, 3, 3, 3, 2, 4, 4, 4, 3, 3, 1]¢
+¤cText¦[metrics] time in topic before the model took the vacancy: min 0 s, median 1778 s, max 3277 s¢
+

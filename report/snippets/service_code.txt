@@ -1,0 +1,29 @@
+msg = consumer.poll(1.0)
+if msg is None:
+    if args.idle_exit and time.monotonic() - last_message > args.idle_exit:
+        log(f"[decision] no messages for {args.idle_exit:.0f} s, exiting")
+        break
+    continue
+if msg.error():
+    raise KafkaException(msg.error())
+last_message = time.monotonic()
+vacancy = Vacancy.decode(msg.value() or b"")
+offset = msg.offset() or 0
+started = now_iso()
+t0 = time.perf_counter()
+decision = decider.decide(vacancy.name, vacancy.description, args.chunk_chars)
+assert decision.grade is not None and decision.work_format is not None
+answer = Answer(
+    vacancy_id=vacancy.vacancy_id,
+    grade=decision.grade.label,
+    work_format=decision.format_label,
+    model=s.model,
+    answered_at=now_iso(),
+    grade_confidence=round(decision.grade.confidence, 4),
+    work_format_confidence=round(decision.work_format.confidence, 4),
+    chunks=len(decision.parts),
+)
+producer.produce(TOPIC_ANSWERS, key=key(answer.vacancy_id), value=answer.encode())
+if producer.flush(30) != 0:
+    raise RuntimeError(f"answer for {answer.vacancy_id} not delivered")
+consumer.commit(message=msg, asynchronous=False)

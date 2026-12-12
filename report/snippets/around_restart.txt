@@ -1,0 +1,21 @@
+¤cPrompt¦PS> ¢¤cCmd¦Get-Content logs\decision_service.txt -Encoding UTF8 | Select-String "assigned|ready|processed in this run|exiting|offset +7[0-9] |offset +8[0-2]¢
+¤cPrompt¦    ¢¤cCmd¦    " | ForEach-Object ¤textbraceleft¦¢ $_.Line ¤textbraceright¦¢¢
+¤cText¦13:38:59 [11496] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.9 s), chunk_chars=1500¢
+¤cGood¦13:38:59 [11496] [decision] assigned vacancies[0], group hw7-decision committed offset: earliest (no committed offset)¢
+¤cText¦14:06:40 [11496] [decision] offset  70 vacancy 107055646: grade=middle (0.54), format=офис (0.72), chunks=2, 24.1 s, committed 71¢
+¤cText¦14:06:55 [11496] [decision] offset  71 vacancy 107025752: grade=senior (0.43), format=офис (0.49), chunks=1, 14.6 s, committed 72¢
+¤cText¦14:07:10 [11496] [decision] offset  72 vacancy 107025503: grade=middle (0.48), format=гибрид (0.88), chunks=1, 14.8 s, committed 73¢
+¤cText¦14:07:36 [11496] [decision] offset  73 vacancy 106934688: grade=middle (0.48), format=удалённо (0.97), chunks=2, 26.4 s, committed 74¢
+¤cText¦14:07:49 [11496] [decision] offset  74 vacancy 106796635: grade=middle (0.48), format=офис (0.34), chunks=1, 13.0 s, committed 75¢
+¤cText¦14:10:10 [22480] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.7 s), chunk_chars=1500¢
+¤cGood¦14:10:10 [22480] [decision] assigned vacancies[0], group hw7-decision committed offset: 75¢
+¤cText¦14:10:19 [22480] [decision] offset  75 vacancy 106768988: grade=middle (0.50), format=офис (0.95), chunks=1, 8.5 s, committed 76¢
+¤cText¦14:10:32 [22480] [decision] offset  76 vacancy 106327005: grade=middle (0.80), format=офис (0.51), chunks=1, 13.1 s, committed 77¢
+¤cText¦14:10:46 [22480] [decision] offset  77 vacancy 106313274: grade=senior (0.79), format=гибрид (0.24), chunks=1, 14.2 s, committed 78¢
+¤cText¦14:11:10 [22480] [decision] offset  78 vacancy 106302162: grade=middle (0.61), format=удалённо (0.99), chunks=2, 23.7 s, committed 79¢
+¤cText¦14:11:18 [22480] [decision] offset  79 vacancy 106274420: grade=middle (0.53), format=гибрид (0.26), chunks=1, 7.8 s, committed 80¢
+¤cText¦14:11:27 [22480] [decision] offset  80 vacancy 106234878: grade=middle (0.58), format=гибрид (0.67), chunks=1, 9.2 s, committed 81¢
+¤cText¦14:11:55 [22480] [decision] offset  81 vacancy 106077198: grade=middle (0.42), format=офис (0.87), chunks=2, 27.8 s, committed 82¢
+¤cText¦14:12:07 [22480] [decision] offset  82 vacancy 106036094: grade=middle (0.92), format=не указано (0.18), chunks=1, 12.5 s, committed 83¢
+¤cParity¦14:35:53 [22480] [decision] no messages for 120 s, exiting¢
+¤cText¦14:35:53 [22480] [decision] processed in this run: 75¢

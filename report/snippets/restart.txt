@@ -1,0 +1,9 @@
+¤cPrompt¦PS> ¢¤cCmd¦$script:dec2 = Start-Svc "decision2" @("-m", "hhstream.service", "--chunk-chars", $chunk, "--idle-exit", "120", "--log",¢
+¤cPrompt¦    ¢¤cCmd¦    "logs\decision_service.txt", "--events", $events, "--pid", "work\decision.pid")¢
+¤cPrompt¦    ¢¤cCmd¦$script:dec2[0]¢
+¤cText¦started decision2, pid 13692¢
+¤cPrompt¦PS> ¢¤cCmd¦Get-Content logs\decision_service.txt -Encoding UTF8 | Select-String "assigned|ready|processed in this run" | ForEach-Object ¤textbraceleft¦¢ $_.Line ¤textbraceright¦¢¢
+¤cText¦13:38:59 [11496] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.9 s), chunk_chars=1500¢
+¤cGood¦13:38:59 [11496] [decision] assigned vacancies[0], group hw7-decision committed offset: earliest (no committed offset)¢
+¤cText¦14:10:10 [22480] [decision] model d3:2b at http://127.0.0.1:11434 ready (2.7 s), chunk_chars=1500¢
+¤cGood¦14:10:10 [22480] [decision] assigned vacancies[0], group hw7-decision committed offset: 75¢

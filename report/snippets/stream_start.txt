@@ -1,0 +1,23 @@
+¤cPrompt¦PS> ¢¤cCmd¦$script:sink = Start-Svc "sink" @("-m", "hhstream.sink", "--recreate", "--expect", "$limit", "--log", "logs\sink.txt", "--pid", "work\sink.pid")¢
+¤cPrompt¦    ¢¤cCmd¦$script:sink[0]¢
+¤cPrompt¦    ¢¤cCmd¦$script:lag = Start-Svc "lagwatch" @("-m", "hhstream.lagwatch", "--every", "15", "--out", "logs\lag.tsv", "--raw", "logs\lag_raw.txt", "--pid",¢
+¤cPrompt¦    ¢¤cCmd¦    "work\lagwatch.pid")¢
+¤cPrompt¦    ¢¤cCmd¦$script:lag[0]¢
+¤cPrompt¦    ¢¤cCmd¦$script:dec = Start-Svc "decision1" @("-m", "hhstream.service", "--chunk-chars", $chunk, "--log", "logs\decision_service.txt", "--events",¢
+¤cPrompt¦    ¢¤cCmd¦    $events, "--pid", "work\decision.pid")¢
+¤cPrompt¦    ¢¤cCmd¦$script:dec[0]¢
+¤cText¦started sink, pid 27228¢
+¤cText¦started lagwatch, pid 24684¢
+¤cText¦started decision1, pid 16668¢
+¤cPrompt¦PS> ¢¤cCmd¦uvpy -m hhstream.producer --limit $limit --log logs\producer.txt¢
+¤cText¦13:39:14 [34792] [producer] 150 vacancies from batch.jsonl -> topic vacancies at 127.0.0.1:9092¢
+¤cText¦13:39:14 [34792] [producer] sent   1/150: id=107279270 sent_at=2026-12-12T13:39:14 offset=0¢
+¤cText¦13:39:14 [34792] [producer] sent   2/150: id=107273108 sent_at=2026-12-12T13:39:14 offset=1¢
+¤cText¦13:39:14 [34792] [producer] sent   3/150: id=107273106 sent_at=2026-12-12T13:39:14 offset=2¢
+¤cText¦13:39:15 [34792] [producer] sent  25/150: id=106388852 sent_at=2026-12-12T13:39:15 offset=24¢
+¤cText¦13:39:15 [34792] [producer] sent  50/150: id=96413390 sent_at=2026-12-12T13:39:15 offset=49¢
+¤cText¦13:39:15 [34792] [producer] sent  75/150: id=106796635 sent_at=2026-12-12T13:39:15 offset=74¢
+¤cText¦13:39:15 [34792] [producer] sent 100/150: id=107216879 sent_at=2026-12-12T13:39:15 offset=99¢
+¤cText¦13:39:15 [34792] [producer] sent 125/150: id=106913238 sent_at=2026-12-12T13:39:15 offset=124¢
+¤cText¦13:39:15 [34792] [producer] sent 150/150: id=106013311 sent_at=2026-12-12T13:39:15 offset=149¢
+¤cText¦13:39:15 [34792] [producer] delivered=150, errors=0, not flushed=0, offsets 0..149, unique ids=150, 0.8 s¢

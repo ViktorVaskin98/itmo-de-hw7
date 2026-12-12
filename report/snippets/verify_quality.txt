@@ -1,0 +1,19 @@
+¤cText¦[verify] grade vs reference (title + hh experience), rows = model:¢
+¤cText¦grade_ref  junior  lead  middle  senior  All¢
+¤cText¦grade¢
+¤cText¦junior          4     0       5       1   10¢
+¤cText¦lead            0     0       0       1    1¢
+¤cText¦middle          6     0      43      29   78¢
+¤cText¦senior          0     1       5      55   61¢
+¤cText¦All            10     1      53      86  150¢
+
+¤cText¦[verify] work_format vs reference (keywords + hh schedule), rows = model:¢
+¤cText¦format_ref   гибрид  не указано  офис  удалённо  All¢
+¤cText¦work_format¢
+¤cText¦гибрид           37           1     3         7   48¢
+¤cText¦не указано        0           9     1         4   14¢
+¤cText¦офис             10          12    44         2   68¢
+¤cText¦удалённо          1           0     0        19   20¢
+¤cText¦All              48          22    48        32  150¢
+¤cText¦[verify] agreement: grade 102/150, format 109/150¢
+

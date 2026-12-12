@@ -1,0 +1,10 @@
+¤cText¦[verify] exported results/answers.csv: 150 rows, columns ['vacancy_id', 'grade', 'work_format', 'model', 'answered_at', 'grade_confidence',¢
+¤cText¦  'work_format_confidence', 'chunks']¢
+¤cVerb¦   vacancy_id   grade work_format  model          answered_at  grade_confidence  work_format_confidence  chunks¢
+¤cText¦0   107279270  senior    удалённо  d3:2b  2026-12-12T13:39:28            0.6925                  0.9691       1¢
+¤cText¦1   107273108    lead        офис  d3:2b  2026-12-12T13:40:06            0.5040                  0.4784       3¢
+¤cText¦2   107273106  middle        офис  d3:2b  2026-12-12T13:40:58            0.4234                  0.4096       4¢
+¤cText¦3   107154568  senior      гибрид  d3:2b  2026-12-12T13:41:25            0.6655                  0.5706       2¢
+¤cText¦4   107139751  junior        офис  d3:2b  2026-12-12T13:41:41            0.4660                  0.9687       1¢
+
+¤cGood¦[verify] RESULT: OK — 150 of 150 vacancies, 0 duplicates¢

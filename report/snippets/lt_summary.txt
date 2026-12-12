@@ -1,0 +1,14 @@
+¤cText¦[longtest] summary¢
+¤cParity¦  whole    : answers ¤textbraceleft¦¢'офис': 8, 'гибрид': 9, 'удалённо': 2, 'не указано': 1¤textbraceright¦¢; changed vs whole 0/20; agrees with keywords 17/20; time 282.8 s (x1.00¢
+¤cText¦  of whole), mean parts 1.0¢
+¤cParity¦  chunks1500: answers ¤textbraceleft¦¢'гибрид': 10, 'офис': 7, 'удалённо': 2, 'не указано': 1¤textbraceright¦¢; changed vs whole 1/20; agrees with keywords 18/20; time 365.6 s¢
+¤cText¦  (x1.29 of whole), mean parts 2.8¢
+¤cParity¦  chunks800: answers ¤textbraceleft¦¢'гибрид': 9, 'офис': 7, 'удалённо': 3, 'не указано': 1¤textbraceright¦¢; changed vs whole 2/20; agrees with keywords 17/20; time 469.3 s (x1.66¢
+¤cText¦  of whole), mean parts 5.1¢
+¤cParity¦  changes whole -> chunks1500: ¤textbraceleft¦¢'офис -> гибрид': 1¤textbraceright¦¢¢
+¤cParity¦  changes whole -> chunks800: ¤textbraceleft¦¢'офис -> гибрид': 1, 'гибрид -> удалённо': 1¤textbraceright¦¢¢
+
+¤cText¦[longtest] other merge rule: the most confident part that states a format (not 'none')¢
+¤cParity¦  chunks1500: changed vs whole 1/20; agrees with keywords 16/20¢
+¤cParity¦  chunks800: changed vs whole 1/20; agrees with keywords 16/20¢
+

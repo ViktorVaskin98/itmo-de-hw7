@@ -1,0 +1,22 @@
+¤cPrompt¦PS> ¢¤cCmd¦uvpy -m hhstream.inspect_catalog¢
+¤cText¦[catalog] C:/itmo/vk/task6/warehouse/catalog.db (catalog of hw6)¢
+¤cText¦  bronze.vacancies           warehouse/bronze/vacancies/metadata/00001-1a32c91c-9a16-45f7-b91c-c8f9b429b0ee.metadata.json¢
+¤cText¦  gold.segment_predictions   warehouse/gold/segment_predictions/metadata/00002-22a037cf-657a-4b86-b9d2-7cb87b7f276a.metadata.json¢
+¤cText¦  gold.skill_stacks          warehouse/gold/skill_stacks/metadata/00004-9ce7bdad-4678-490c-98c4-bfbf8f800da1.metadata.json¢
+¤cText¦  silver.vacancies           warehouse/silver/vacancies/metadata/00002-5138d0bd-b087-405a-b7b0-0364c0c55bcf.metadata.json¢
+¤cText¦  stream.vacancy_answers     warehouse/stream/vacancy_answers/metadata/00044-502316b5-5605-4cc6-87e6-966d5ad224be.metadata.json¢
+¤cText¦[catalog] stream.vacancy_answers: snapshot 3715962638928655564 (append, 2026-12-12 13:35:16 UTC), records=150, data files=44¢
+¤cText¦[catalog] schema:¢
+¤cText¦table ¤textbraceleft¦¢¢
+¤cText¦  1: vacancy_id: required long¢
+¤cText¦  2: grade: required string¢
+¤cText¦  3: work_format: required string¢
+¤cText¦  4: model: required string¢
+¤cText¦  5: answered_at: required string¢
+¤cText¦  6: grade_confidence: required double¢
+¤cText¦  7: work_format_confidence: required double¢
+¤cText¦  8: chunks: required int¢
+¤cText¦¤textbraceright¦¢¢
+¤cText¦[catalog] identifier fields: ['vacancy_id']¢
+¤cText¦[catalog] warehouse/stream/vacancy_answers: 44 parquet files (141 KiB)¢
+¤cText¦[catalog] metadata files: 133¢

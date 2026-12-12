@@ -1,0 +1,22 @@
+¤cPrompt¦PS> ¢¤cCmd¦uvpy -m hhstream.batch --size 150¢
+¤cText¦[batch] source silver.vacancies: snapshot 660631715330273943 (append, 2026-12-08 20:09:59 UTC), records=3816, data¢
+¤cText¦  files=10¢
+¤cText¦[batch] silver rows=3816, empty description=0, unique descriptions=2635 (dropped 1181 repeats)¢
+¤cGood¦[batch] taken 150: published 2024-09-12 .. 2024-09-14, ids unique=True, strictly ordered (date desc, id desc)=True¢
+¤cText¦[batch] description length, chars: min=367, median=1649, max=8193, longer than 1500: 86¢
+¤cText¦[batch] by publication date:¢
+¤cText¦published_at¢
+¤cText¦2024-09-14    59¢
+¤cText¦2024-09-13    39¢
+¤cText¦2024-09-12    52¢
+¤cText¦[batch] first and last rows:¢
+¤cVerb¦     vacancy_id published_at                                                                                  name¢
+¤cText¦0     107279270   2024-09-14                                                                         C++ Developer¢
+¤cText¦1     107273108   2024-09-14                                          Team Leader команды разработки С++ | ПОЛАТОР¢
+¤cText¦2     107273106   2024-09-14                                                             Программист С++ | ПОЛАТОР¢
+¤cText¦3     107154568   2024-09-14                                                               Инженер-программист С++¢
+¤cText¦4     107139751   2024-09-14                                                                     Программист C/С++¢
+¤cText¦147   106190508   2024-09-12                         Инженер-программист встраиваемых систем (C++, Linux Embedded)¢
+¤cText¦148   106187808   2024-09-12                           Инженер-программист С/С++ (Направление медицинских изделий)¢
+¤cText¦149   106013311   2024-09-12  Разработчик встраиваемого программного обеспечения на С++ (ИТ, офис, м. Савеловская)¢
+¤cText¦[batch] written data/batch.jsonl (150 lines)¢

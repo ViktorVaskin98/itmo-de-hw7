@@ -1,0 +1,20 @@
+def merge_format(answers: Sequence[Choice]) -> Choice:
+    for wanted in (("hybrid", "remote"), ("office",)):
+        hits = [a for a in answers if a.label in wanted]
+        if hits:
+            return max(hits, key=lambda a: a.probabilities[a.label])
+    return max(answers, key=lambda a: a.confidence)
+
+
+def merge_confident(answers: Sequence[Choice]) -> Choice:
+    stated = [a for a in answers if a.label != "none"]
+    return max(stated or answers, key=lambda a: a.confidence)
+
+
+def merge_grade(answers: Sequence[Choice]) -> Choice:
+    weights = [max(a.confidence, 1e-3) for a in answers]
+    total = sum(weights)
+    labels = answers[0].probabilities.keys()
+    mean = {k: sum(w * a.probabilities[k] for w, a in zip(weights, answers, strict=True)) / total for k in labels}
+    best = max(mean, key=lambda k: mean[k])
+    return Choice(best, mean, sum(w * a.confidence for w, a in zip(weights, answers, strict=True)) / total)

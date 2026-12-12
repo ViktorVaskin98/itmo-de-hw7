@@ -1,0 +1,8 @@
+¤cPrompt¦PS> ¢¤cCmd¦Describe-Groups¢
+¤cParity¦Consumer group 'hw7-decision' has no active members.¢
+
+¤cVerb¦GROUP         TOPIC      PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID  HOST  CLIENT-ID¢
+¤cText¦hw7-decision  vacancies  0          75              150             75   -            -     -¢
+
+¤cVerb¦GROUP     TOPIC    PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG  CONSUMER-ID     HOST         CLIENT-ID¢
+¤cText¦hw7-sink  answers  0          75              75              0    hw7-sink-d2d1…  /172.21.0.1  hw7-sink¢
